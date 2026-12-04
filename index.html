@@ -11,7 +11,7 @@
     document.head.appendChild(s);
   </script>
   <style>
-    *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:90px}header{background:#15803d;color:#fff;padding:18px 15px;text-align:center}header h1{margin:0 0 6px;font-size:22px}.search-box{max-width:600px;margin:-18px auto 20px;padding:0 15px}.search-box input{width:100%;padding:14px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}.container{max-width:800px;margin:auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}.badge.bundle{background:#fef3c7;color:#92400e}.card h3{margin:5px 0 8px;font-size:18px}.meta{font-size:13px;color:#475569;margin:4px 0}.desc{font-size:13px;color:#64748b;margin:10px 0}.price{font-size:19px;font-weight:700;color:#15803d}.old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}.btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}.cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}.open-btn{background:#22c55e;color:#052e16;padding:6px 14px;border-radius:8px;font-weight:700}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}.modal-content{background:#fff;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e2e8f0}.form-group{margin-top:12px}.form-group input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px}.total-box{background:#f0fdf4;padding:12px;border-radius:8px;margin-top:15px;font-weight:700;color:#166534;display:flex;justify-content:space-between}
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:90px}header{background:#15803d;color:#fff;padding:18px 15px;text-align:center}header h1{margin:0 0 6px;font-size:22px}.search-box{max-width:600px;margin:-18px auto 20px;padding:0 15px}.search-box input{width:100%;padding:14px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}.container{max-width:800px;margin:auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}.badge.bundle{background:#fef3c7;color:#92400e}.card h3{margin:5px 0 8px;font-size:18px}.meta{font-size:13px;color:#475569;margin:4px 0}.desc{font-size:13px;color:#64748b;margin:10px 0}.price{font-size:19px;font-weight:700;color:#15803d}.old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}.btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}.card-qty{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:6px 12px;margin-top:12px}.card-qty button{background:#16a34a;color:#fff;border:none;width:30px;height:30px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer}.cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}.open-btn{background:#22c55e;color:#052e16;padding:6px 14px;border-radius:8px;font-weight:700}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}.modal-content{background:#fff;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}.cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #e2e8f0}.q-btn{background:#e2e8f0;border:none;width:28px;height:28px;border-radius:6px;font-weight:700;cursor:pointer}.del-btn{background:#fee2e2;color:#dc2626;border:none;padding:5px 8px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin-right:6px}.back-btn{width:100%;background:#e2e8f0;color:#334155;border:none;padding:10px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}.form-group{margin-top:12px}.form-group input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px}.total-box{background:#f0fdf4;padding:12px;border-radius:8px;margin-top:15px;font-weight:700;color:#166534;display:flex;justify-content:space-between}
   </style>
 </head>
 <body>
@@ -22,7 +22,7 @@
   <div id="cartModal" class="modal">
     <div class="modal-content">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
-        <h3 style="margin:0">🛒 سلة المشتريات</h3><button style="background:none;border:none;font-size:20px;cursor:pointer" onclick="closeCart()">✕</button>
+        <h3 style="margin:0">🛒 سلة المشتريات</h3><button style="background:#f1f5f9;border:none;padding:5px 10px;border-radius:8px;font-weight:700;cursor:pointer" onclick="closeCart()">رجوع ✕</button>
       </div>
       <div id="cartItemsList"></div>
       <div class="total-box"><span>المجموع الإجمالي:</span><span id="modalTotal">0 دج</span></div>
@@ -30,6 +30,7 @@
       <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="custPhone" placeholder="مثال: 0550123456" /></div>
       <div class="form-group"><label>الولاية والبلدية *</label><input type="text" id="custWilaya" placeholder="مثال: البليدة - بوفاريك" /></div>
       <button id="submitOrderBtn" class="btn" onclick="submitOrder()">تأكيد وإرسال الطلب ✅</button>
+      <button class="back-btn" onclick="closeCart()">← رجوع لمتابعة التسوق</button>
     </div>
   </div>
   <script>
@@ -41,13 +42,19 @@
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data, error } = await db.from('products').select('*').order('id', { ascending: true });
       if (error) { document.getElementById('productsGrid').innerHTML = 'خطأ: ' + error.message; return; }
-      allProducts = data || new Array(); renderProducts(allProducts);
+      allProducts = data || new Array(); filterProducts();
     }
 
     function renderProducts(list) {
       const grid = document.getElementById('productsGrid');
       if (!list.length) { grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد منتجات مطابقة.</div>'; return; }
-      grid.innerHTML = list.map(p => `<div class="card"><span class="badge ${p.is_bundle?'bundle':''}">${p.is_bundle?'🎁 باقة':p.category}</span><h3>${p.name}</h3><div class="meta">🧪 <b>المادة الفعالة:</b> ${p.active_ingredient||'غير محدد'}</div><div class="meta">🏷️ <b>العلامة:</b> ${p.brand||'غير محدد'}</div><p class="desc">${p.description||''}</p><div>${p.discount_price?`<span class="price">${p.discount_price} دج</span><span class="old-price">${p.price} دج</span>`:`<span class="price">${p.price} دج</span>`}</div><button class="btn" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button></div>`).join('');
+      grid.innerHTML = list.map(p => {
+        const inCart = cart.find(x => x.id === p.id);
+        const actionHTML = inCart
+          ? `<div class="card-qty"><button onclick="changeQty(${p.id},-1)">-</button><b>الكمية: ${inCart.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div>`
+          : `<button class="btn" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button>`;
+        return `<div class="card"><span class="badge ${p.is_bundle?'bundle':''}">${p.is_bundle?'🎁 باقة':p.category}</span><h3>${p.name}</h3><div class="meta">🧪 <b>المادة الفعالة:</b> ${p.active_ingredient||'غير محدد'}</div><div class="meta">🏷️ <b>العلامة:</b> ${p.brand||'غير محدد'}</div><p class="desc">${p.description||''}</p><div>${p.discount_price?`<span class="price">${p.discount_price} دج</span><span class="old-price">${p.price} دج</span>`:`<span class="price">${p.price} دج</span>`}</div>${actionHTML}</div>`;
+      }).join('');
     }
 
     function filterProducts() {
@@ -68,12 +75,18 @@
       updateCartUI(); if (!cart.length) closeCart();
     }
 
+    function removeItem(id) {
+      cart = cart.filter(x => x.id !== id);
+      updateCartUI(); if (!cart.length) closeCart();
+    }
+
     function updateCartUI() {
       const qty = cart.reduce((s, x) => s + x.qty, 0), tot = cart.reduce((s, x) => s + (x.price * x.qty), 0);
       document.getElementById('cartBar').style.display = qty > 0 ? 'flex' : 'none';
       document.getElementById('cartSummary').innerText = `🛒 السلة (${qty}) - ${tot} دج`;
       document.getElementById('modalTotal').innerText = `${tot} دج`;
-      document.getElementById('cartItemsList').innerHTML = cart.map(x => `<div class="cart-item"><div><b>${x.name}</b><br><small>${x.price} دج × ${x.qty}</small></div><div><button onclick="changeQty(${x.id},-1)">-</button> <b style="margin:0 6px">${x.qty}</b> <button onclick="changeQty(${x.id},1)">+</button></div></div>`).join('');
+      document.getElementById('cartItemsList').innerHTML = cart.map(x => `<div class="cart-item"><div><b>${x.name}</b><br><small>${x.price} دج × ${x.qty}</small></div><div style="display:flex;align-items:center"><button class="q-btn" onclick="changeQty(${x.id},-1)">-</button><b style="margin:0 8px">${x.qty}</b><button class="q-btn" onclick="changeQty(${x.id},1)">+</button><button class="del-btn" onclick="removeItem(${x.id})">حذف 🗑️</button></div></div>`).join('');
+      filterProducts();
     }
 
     function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
