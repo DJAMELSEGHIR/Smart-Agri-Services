@@ -100,17 +100,17 @@
     const SUPABASE_URL = 'https://' + 'awhyzbgyqymjrjfmnmcw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
     let db;
-    let allProducts = [];
-    let cart = [];
+    let allProducts = new Array();
+    let cart = new Array();
 
     async function initApp() {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data, error } = await db.from('products').select('*').order('id', { ascending: true });
       if (error) {
-        document.getElementById('productsGrid').innerHTML = '<div class="loading">حدث خطأ في الاتصال: ' + error.message + '</div>';
+        document.getElementById('productsGrid').innerHTML = '<div class="loading">حدث خطأ: ' + error.message + '</div>';
         return;
       }
-      allProducts = data || [];
+      allProducts = data || new Array();
       renderProducts(allProducts);
     }
 
@@ -164,8 +164,8 @@
     function changeQty(id, delta) {
       const idx = cart.findIndex(item => item.id === id);
       if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      cart.at(idx).qty += delta;
+      if (cart.at(idx).qty <= 0) cart.splice(idx, 1);
       updateCartUI();
       if (cart.length === 0) closeCart();
     }
@@ -198,4 +198,3 @@
       `).join('');
     }
 
-    function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
