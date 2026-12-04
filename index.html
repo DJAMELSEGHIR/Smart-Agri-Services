@@ -12,7 +12,7 @@
   </script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f3f6f4; color: #1e293b; margin: 0; padding-bottom: 40px; }
+    body { background: #f3f6f4; color: #1e293b; margin: 0; padding-bottom: 90px; }
     header { background: #15803d; color: white; padding: 18px 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
     header h1 { margin: 0 0 6px; font-size: 22px; }
     header p { margin: 0; font-size: 13px; opacity: 0.9; }
@@ -29,9 +29,22 @@
     .price-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
     .price { font-size: 19px; font-weight: bold; color: #15803d; }
     .old-price { font-size: 14px; color: #94a3b8; text-decoration: line-through; }
-    .btn { width: 100%; background: #16a34a; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .btn { width: 100%; background: #16a34a; color: white; border: none; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
     .btn:active { background: #15803d; }
     .loading { text-align: center; padding: 30px; color: #64748b; }
+    .cart-bar { position: fixed; bottom: 15px; left: 15px; right: 15px; max-width: 600px; margin: auto; background: #0f172a; color: white; padding: 14px 20px; border-radius: 14px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 100; cursor: pointer; }
+    .cart-bar span { font-weight: bold; font-size: 15px; }
+    .cart-bar .open-btn { background: #22c55e; color: #052e16; padding: 6px 14px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 15px; }
+    .modal-content { background: white; width: 100%; max-width: 450px; border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: #64748b; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 14px; }
+    .qty-controls button { background: #e2e8f0; border: none; width: 26px; height: 26px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #334155; }
+    .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .total-box { background: #f0fdf4; padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: bold; color: #166534; display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
@@ -51,13 +64,47 @@
     </div>
   </div>
 
+  <div id="cartBar" class="cart-bar" onclick="openCart()">
+    <span id="cartSummary">🛒 السلة (0) - 0 دج</span>
+    <span class="open-btn">إتمام الطلب ←</span>
+  </div>
+
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="margin:0;">🛒 سلة المشتريات</h3>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div class="total-box">
+        <span>المجموع الإجمالي:</span>
+        <span id="modalTotal">0 دج</span>
+      </div>
+      <div class="form-group">
+        <label>الاسم واللقب *</label>
+        <input type="text" id="custName" placeholder="أدخل اسمك الكامل" required />
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف *</label>
+        <input type="tel" id="custPhone" placeholder="مثال: 0550123456" required />
+      </div>
+      <div class="form-group">
+        <label>الولاية والبلدية *</label>
+        <input type="text" id="custWilaya" placeholder="مثال: البليدة - بوفاريك" required />
+      </div>
+      <button id="submitOrderBtn" class="btn" style="margin-top:16px;" onclick="submitOrder()">تأكيد وإرسال الطلب ✅</button>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://' + 'awhyzbgyqymjrjfmnmcw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
+    let db;
     let allProducts = [];
+    let cart = [];
 
     async function initApp() {
-      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data, error } = await db.from('products').select('*').order('id', { ascending: true });
       if (error) {
         document.getElementById('productsGrid').innerHTML = '<div class="loading">حدث خطأ في الاتصال: ' + error.message + '</div>';
@@ -86,7 +133,7 @@
               : `<span class="price">${p.price} دج</span>`
             }
           </div>
-          <button class="btn" onclick="alert('تم اختيار: ${p.name} — سنربط سلة الطلبات قريباً!')">اطلب الآن 🛒</button>
+          <button class="btn" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button>
         </div>
       `).join('');
     }
@@ -100,6 +147,55 @@
       );
       renderProducts(filtered);
     }
-  </script>
-</body>
-</html>
+
+    function addToCart(id) {
+      const product = allProducts.find(p => p.id === id);
+      if (!product) return;
+      const finalPrice = product.discount_price || product.price;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: finalPrice, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+      if (cart.length === 0) closeCart();
+    }
+
+    function updateCartUI() {
+      const bar = document.getElementById('cartBar');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      if (totalQty > 0) {
+        bar.style.display = 'flex';
+        document.getElementById('cartSummary').innerText = `🛒 السلة (${totalQty}) - ${totalPrice} دج`;
+      } else {
+        bar.style.display = 'none';
+      }
+
+      document.getElementById('modalTotal').innerText = `${totalPrice} دج`;
+      document.getElementById('cartItemsList').innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br/>
+            <small>${item.price} دج × ${item.qty}</small>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="margin:0 8px;font-weight:bold;">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
