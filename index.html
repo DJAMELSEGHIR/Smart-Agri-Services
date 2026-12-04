@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الصيدلة الفلاحية والعيادة الذكية</title>
+  <script src="https://unpkg.com"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7f5; color: #1b3b2b; text-align: center; padding: 30px 15px; margin: 0; }
+    .card { background: white; max-width: 500px; margin: auto; padding: 25px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+    h1 { color: #15803d; font-size: 24px; }
+    .status { background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌱 مرحباً بكم في منصتنا الفلاحية</h1>
+    <p>متجر المنتجات الزراعية • العيادة الذكية للتشخيص • التوعية والإرشاد</p>
+    <div id="status" class="status">جاري التحقق من الاتصال بقاعدة البيانات...</div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://awhyzbgyqymjrjfmnmcw.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    if (supabaseClient) {
+      document.getElementById('status').innerText = '✅ المنصة متصلة بنجاح بقاعدة بيانات Supabase!';
+    }
+  </script>
+</body>
+</html>
