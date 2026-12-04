@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة الصيدلة الفلاحية والعيادة الذكية</title>
-  <script src="https://unpkg.com"></script>
+  <script>
+    const s = document.createElement('script');
+    s.src = 'https://' + 'https://unpkg.com';
+    s.onload = () => initApp();
+    document.head.appendChild(s);
+  </script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f3f6f4; color: #1e293b; margin: 0; padding-bottom: 40px; }
@@ -47,13 +52,12 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://awhyzbgyqymjrjfmnmcw.supabase.co';
+    const SUPABASE_URL = 'https://' + 'awhyzbgyqymjrjfmnmcw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
     let allProducts = [];
 
-    async function loadProducts() {
+    async function initApp() {
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data, error } = await db.from('products').select('*').order('id', { ascending: true });
       if (error) {
         document.getElementById('productsGrid').innerHTML = '<div class="loading">حدث خطأ في الاتصال: ' + error.message + '</div>';
@@ -96,8 +100,6 @@
       );
       renderProducts(filtered);
     }
-
-    loadProducts();
   </script>
 </body>
 </html>
