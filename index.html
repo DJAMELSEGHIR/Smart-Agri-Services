@@ -291,6 +291,7 @@
         <div class="meta">🗣️ <b>الاسم المحلي:</b> ${p.local_name || 'غير محدد'}</div>
         <div class="meta">📍 <b>منطقة التواجد:</b> ${p.region || 'غير محدد'}</div>
         <div class="meta">🌾 <b>نوع المحاصيل التي تصيبها:</b> ${p.affected_crops || (crop ? crop.name : 'غير محدد')}</div>
+${p.life_cycle ? `<div class="meta">🔄 <b>دورة الحياة:</b> ${p.life_cycle}</div>` : ''}   
         ${privateHTML}
         ${adminDel}
       </div>`;
