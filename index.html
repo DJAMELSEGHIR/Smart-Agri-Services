@@ -11,35 +11,85 @@
     document.head.appendChild(s);
   </script>
   <style>
-    *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:90px}header{background:#15803d;color:#fff;padding:18px 15px;text-align:center}header h1{margin:0 0 6px;font-size:22px}.search-box{max-width:600px;margin:-18px auto 20px;padding:0 15px}.search-box input{width:100%;padding:14px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}.container{max-width:800px;margin:auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}.badge.bundle{background:#fef3c7;color:#92400e}.card h3{margin:5px 0 8px;font-size:18px}.meta{font-size:13px;color:#475569;margin:4px 0}.desc{font-size:13px;color:#64748b;margin:10px 0}.price{font-size:19px;font-weight:700;color:#15803d}.old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}.btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}.card-qty{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:6px 12px;margin-top:12px}.card-qty button{background:#16a34a;color:#fff;border:none;width:30px;height:30px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer}.cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}.open-btn{background:#22c55e;color:#052e16;padding:6px 14px;border-radius:8px;font-weight:700}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}.modal-content{background:#fff;width:100%;max-width:450px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}.cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #e2e8f0}.q-btn{background:#e2e8f0;border:none;width:28px;height:28px;border-radius:6px;font-weight:700;cursor:pointer}.del-btn{background:#fee2e2;color:#dc2626;border:none;padding:5px 8px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin-right:6px}.back-btn{width:100%;background:#e2e8f0;color:#334155;border:none;padding:10px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}.form-group{margin-top:12px}.form-group input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px}.total-box{background:#f0fdf4;padding:12px;border-radius:8px;margin-top:15px;font-weight:700;color:#166534;display:flex;justify-content:space-between}
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:90px}header{background:#15803d;color:#fff;padding:16px 15px 26px;text-align:center;position:relative}.admin-top-btn{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}header h1{margin:18px 0 6px;font-size:21px}.search-box{max-width:600px;margin:-18px auto 20px;padding:0 15px}.search-box input{width:100%;padding:13px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}.container{max-width:850px;margin:auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}.badge.bundle{background:#fef3c7;color:#92400e}.card h3{margin:5px 0 8px;font-size:18px}.meta{font-size:13px;color:#475569;margin:4px 0}.desc{font-size:13px;color:#64748b;margin:10px 0}.price{font-size:19px;font-weight:700;color:#15803d}.old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}.btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}.card-qty{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:6px 12px;margin-top:10px}.card-qty button{background:#16a34a;color:#fff;border:none;width:30px;height:30px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer}.cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}.open-btn{background:#22c55e;color:#052e16;padding:6px 14px;border-radius:8px;font-weight:700}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}.modal-content{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}.form-group{margin-top:10px}.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}.admin-panel{display:none;background:#fff;border:2px solid #0f172a;border-radius:16px;padding:16px;margin-bottom:20px}.tabs{display:flex;gap:8px;margin-bottom:15px}.tab-btn{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer;background:#e2e8f0}.tab-btn.active{background:#0f172a;color:#fff}.order-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px}.sm-btn{padding:6px 10px;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin:4px 2px 0}.bg-blue{background:#dbeafe;color:#1e40af}.bg-red{background:#fee2e2;color:#dc2626}.bg-amber{background:#fef3c7;color:#92400e}
   </style>
 </head>
 <body>
-  <header><h1>🌱 الصيدلة الفلاحية والعيادة الذكية</h1><p>متجر المنتجات الزراعية • تشخيص الآفات • التوعية</p></header>
+  <header>
+    <button id="adminToggleBtn" class="admin-top-btn" onclick="handleAdminBtn()">🔐 دخول الإدارة</button>
+    <h1>🌱 الصيدلة الفلاحية والعيادة الذكية</h1>
+    <p style="margin:0;font-size:13px;opacity:.9">متجر المنتجات الزراعية • تشخيص الآفات • التوعية</p>
+  </header>
+
   <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 ابحث باسم المنتج، المادة الفعالة، أو العلامة..." oninput="filterProducts()" /></div>
-  <div class="container"><div id="productsGrid" class="grid"><div style="text-align:center;padding:30px">جاري تحميل المنتجات...</div></div></div>
+
+  <div class="container">
+    <div id="adminPanel" class="admin-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">⚙️ لوحة تحكم الإدارة</h3>
+        <button class="sm-btn bg-red" onclick="logoutAdmin()">تسجيل خروج</button>
+      </div>
+      <div class="tabs">
+        <button id="tOrders" class="tab-btn active" onclick="switchTab('orders')">📦 الطلبات الواردة</button>
+        <button id="tProducts" class="tab-btn" onclick="switchTab('products')">➕ إضافة منتج / باقة</button>
+      </div>
+      <div id="ordersTab"></div>
+      <div id="addProductTab" style="display:none">
+        <div class="form-group"><label>اسم المنتج أو الباقة *</label><input type="text" id="pName" placeholder="مثال: مبيد فطري أو باقة الأشجار" /></div>
+        <div class="form-group"><label>النوع</label><select id="pBundle"><option value="false">منتج مفرد</option><option value="true">🎁 باقة متنوعة / عرض خاص</option></select></div>
+        <div class="form-group"><label>التصنيف *</label><input type="text" id="pCat" placeholder="مثال: مبيدات، أسمدة، باقات" /></div>
+        <div class="form-group"><label>المادة الفعالة</label><input type="text" id="pIng" placeholder="المادة الفعالة (اختياري)" /></div>
+        <div class="form-group"><label>العلامة التجارية</label><input type="text" id="pBrand" placeholder="العلامة التجارية (اختياري)" /></div>
+        <div class="form-group"><label>السعر الأصلي (دج) *</label><input type="number" id="pPrice" placeholder="2500" /></div>
+        <div class="form-group"><label>سعر التخفيض (اتركه فارغاً إذا لا يوجد تخفيض)</label><input type="number" id="pDisc" placeholder="2000" /></div>
+        <div class="form-group"><label>الوصف ومحتوى الباقة</label><textarea id="pDesc" rows="2" placeholder="تفاصيل المنتج أو مكونات الباقة..."></textarea></div>
+        <button class="btn" onclick="addNewProduct()">حفظ ونشر في المتجر ✅</button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid"><div style="text-align:center;padding:30px">جاري تحميل المنتجات...</div></div>
+  </div>
+
   <div id="cartBar" class="cart-bar" onclick="openCart()"><span id="cartSummary">🛒 السلة (0)</span><span class="open-btn">إتمام الطلب ←</span></div>
+
   <div id="cartModal" class="modal">
     <div class="modal-content">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
-        <h3 style="margin:0">🛒 سلة المشتريات</h3><button style="background:#f1f5f9;border:none;padding:5px 10px;border-radius:8px;font-weight:700;cursor:pointer" onclick="closeCart()">رجوع ✕</button>
+        <h3 style="margin:0">🛒 سلة المشتريات</h3><button style="background:#f1f5f9;border:none;padding:5px 10px;border-radius:8px;font-weight:700" onclick="closeCart()">رجوع ✕</button>
       </div>
       <div id="cartItemsList"></div>
-      <div class="total-box"><span>المجموع الإجمالي:</span><span id="modalTotal">0 دج</span></div>
-      <div class="form-group"><label>الاسم واللقب *</label><input type="text" id="custName" placeholder="أدخل اسمك الكامل" /></div>
-      <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="custPhone" placeholder="مثال: 0550123456" /></div>
-      <div class="form-group"><label>الولاية والبلدية *</label><input type="text" id="custWilaya" placeholder="مثال: البليدة - بوفاريك" /></div>
+      <div style="background:#f0fdf4;padding:12px;border-radius:8px;margin-top:12px;font-weight:700;color:#166534;display:flex;justify-content:space-between"><span>المجموع:</span><span id="modalTotal">0 دج</span></div>
+      <div class="form-group"><label>الاسم واللقب *</label><input type="text" id="custName" /></div>
+      <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="custPhone" /></div>
+      <div class="form-group"><label>الولاية والبلدية *</label><input type="text" id="custWilaya" /></div>
       <button id="submitOrderBtn" class="btn" onclick="submitOrder()">تأكيد وإرسال الطلب ✅</button>
-      <button class="back-btn" onclick="closeCart()">← رجوع لمتابعة التسوق</button>
+      <button class="btn" style="background:#e2e8f0;color:#334155" onclick="closeCart()">← رجوع لمتابعة التسوق</button>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
+        <h3 style="margin:0">🔐 دخول الإدارة</h3><button style="background:none;border:none;font-size:20px" onclick="document.getElementById('loginModal').style.display='none'">✕</button>
+      </div>
+      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="adminEmail" placeholder="أدخل بريد الإدارة" /></div>
+      <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPass" placeholder="••••••••" /></div>
+      <button id="loginSubmitBtn" class="btn" onclick="loginAdmin()">تسجيل الدخول</button>
     </div>
   </div>
   <script>
     const SUPABASE_URL = 'https://' + 'awhyzbgyqymjrjfmnmcw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
-    let db, allProducts = new Array(), cart = new Array();
+    let db, allProducts = new Array(), cart = new Array(), isAdmin = false;
 
     async function initApp() {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const { data: { session } } = await db.auth.getSession();
+      if (session) enableAdminUI();
+      await loadProducts();
+    }
+
+    async function loadProducts() {
       const { data, error } = await db.from('products').select('*').order('id', { ascending: true });
       if (error) { document.getElementById('productsGrid').innerHTML = 'خطأ: ' + error.message; return; }
       allProducts = data || new Array(); filterProducts();
@@ -47,13 +97,15 @@
 
     function renderProducts(list) {
       const grid = document.getElementById('productsGrid');
-      if (!list.length) { grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد منتجات مطابقة.</div>'; return; }
+      if (!list.length) { grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد منتجات.</div>'; return; }
       grid.innerHTML = list.map(p => {
         const inCart = cart.find(x => x.id === p.id);
         const actionHTML = inCart
           ? `<div class="card-qty"><button onclick="changeQty(${p.id},-1)">-</button><b>الكمية: ${inCart.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div>`
           : `<button class="btn" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button>`;
-        return `<div class="card"><span class="badge ${p.is_bundle?'bundle':''}">${p.is_bundle?'🎁 باقة':p.category}</span><h3>${p.name}</h3><div class="meta">🧪 <b>المادة الفعالة:</b> ${p.active_ingredient||'غير محدد'}</div><div class="meta">🏷️ <b>العلامة:</b> ${p.brand||'غير محدد'}</div><p class="desc">${p.description||''}</p><div>${p.discount_price?`<span class="price">${p.discount_price} دج</span><span class="old-price">${p.price} دج</span>`:`<span class="price">${p.price} دج</span>`}</div>${actionHTML}</div>`;
+
+        const adminCtrls = isAdmin ? `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1"><button class="sm-btn bg-amber" onclick="setDiscount(${p.id},${p.price})">🏷️ تخفيض</button>${p.discount_price?`<button class="sm-btn bg-red" onclick="removeDiscount(${p.id})">إلغاء التخفيض</button>`:''}<button class="sm-btn bg-blue" onclick="editPrice(${p.id},${p.price})">✏️ السعر</button><button class="sm-btn bg-red" onclick="deleteProduct(${p.id})">حذف 🗑️</button></div>` : '';
+        return `<div class="card"><span class="badge ${p.is_bundle?'bundle':''}">${p.is_bundle?'🎁 باقة وعرض':p.category}</span><h3>${p.name}</h3><div class="meta">🧪 <b>المادة الفعالة:</b> ${p.active_ingredient||'غير محدد'}</div><div class="meta">🏷️ <b>العلامة:</b> ${p.brand||'غير محدد'}</div><p class="desc">${p.description||''}</p><div>${p.discount_price?`<span class="price">${p.discount_price} دج</span><span class="old-price">${p.price} دج</span>`:`<span class="price">${p.price} دج</span>`}</div>${actionHTML}${adminCtrls}</div>`;
       }).join('');
     }
 
@@ -75,20 +127,16 @@
       updateCartUI(); if (!cart.length) closeCart();
     }
 
-    function removeItem(id) {
-      cart = cart.filter(x => x.id !== id);
-      updateCartUI(); if (!cart.length) closeCart();
-    }
+    function removeItem(id) { cart = cart.filter(x => x.id !== id); updateCartUI(); if (!cart.length) closeCart(); }
 
     function updateCartUI() {
       const qty = cart.reduce((s, x) => s + x.qty, 0), tot = cart.reduce((s, x) => s + (x.price * x.qty), 0);
       document.getElementById('cartBar').style.display = qty > 0 ? 'flex' : 'none';
       document.getElementById('cartSummary').innerText = `🛒 السلة (${qty}) - ${tot} دج`;
       document.getElementById('modalTotal').innerText = `${tot} دج`;
-      document.getElementById('cartItemsList').innerHTML = cart.map(x => `<div class="cart-item"><div><b>${x.name}</b><br><small>${x.price} دج × ${x.qty}</small></div><div style="display:flex;align-items:center"><button class="q-btn" onclick="changeQty(${x.id},-1)">-</button><b style="margin:0 8px">${x.qty}</b><button class="q-btn" onclick="changeQty(${x.id},1)">+</button><button class="del-btn" onclick="removeItem(${x.id})">حذف 🗑️</button></div></div>`).join('');
+      document.getElementById('cartItemsList').innerHTML = cart.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e2e8f0"><div><b>${x.name}</b><br><small>${x.price} دج × ${x.qty}</small></div><div><button onclick="changeQty(${x.id},-1)">-</button> <b style="margin:0 6px">${x.qty}</b> <button onclick="changeQty(${x.id},1)">+</button> <button class="sm-btn bg-red" onclick="removeItem(${x.id})">حذف</button></div></div>`).join('');
       filterProducts();
     }
-
     function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
     function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
 
@@ -99,8 +147,80 @@
       const tot = cart.reduce((s, x) => s + (x.price * x.qty), 0);
       const { error } = await db.from('orders').insert(new Array({ customer_name: name, phone: phone, wilaya: wilaya, items: cart, total_price: tot }));
       btn.disabled = false; btn.innerText = 'تأكيد وإرسال الطلب ✅';
-      if (error) alert('خطأ: ' + error.message); else { alert('✅ تم إرسال طلبك بنجاح!'); cart = new Array(); updateCartUI(); closeCart(); }
+      if (error) alert('خطأ: ' + error.message); else { alert('✅ تم إرسال طلبك بنجاح!'); cart = new Array(); updateCartUI(); closeCart(); if(isAdmin) loadOrders(); }
     }
+
+    function handleAdminBtn() {
+      if (isAdmin) { const p = document.getElementById('adminPanel'); p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
+      else { document.getElementById('loginModal').style.display = 'flex'; }
+    }
+
+    async function loginAdmin() {
+      const email = document.getElementById('adminEmail').value.trim(), password = document.getElementById('adminPass').value;
+      const btn = document.getElementById('loginSubmitBtn'); btn.disabled = true; btn.innerText = 'جاري الدخول...';
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      btn.disabled = false; btn.innerText = 'تسجيل الدخول';
+      if (error) { alert('بيانات الدخول غير صحيحة: ' + error.message); }
+      else { document.getElementById('loginModal').style.display = 'none'; enableAdminUI(); }
+    }
+
+    function enableAdminUI() {
+      isAdmin = true;
+      document.getElementById('adminToggleBtn').innerText = '⚙️ لوحة الإدارة';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadOrders(); filterProducts();
+    }
+
+    async function logoutAdmin() {
+      await db.auth.signOut(); isAdmin = false;
+      document.getElementById('adminToggleBtn').innerText = '🔐 دخول الإدارة';
+      document.getElementById('adminPanel').style.display = 'none';
+      filterProducts();
+    }
+
+    function switchTab(t) {
+      document.getElementById('ordersTab').style.display = t === 'orders' ? 'block' : 'none';
+      document.getElementById('addProductTab').style.display = t === 'products' ? 'block' : 'none';
+      document.getElementById('tOrders').className = 'tab-btn ' + (t === 'orders' ? 'active' : '');
+      document.getElementById('tProducts').className = 'tab-btn ' + (t === 'products' ? 'active' : '');
+    }
+
+    async function loadOrders() {
+      const { data } = await db.from('orders').select('*').order('id', { ascending: false });
+      const box = document.getElementById('ordersTab');
+      if (!data || !data.length) { box.innerHTML = 'لا توجد طلبات واردة حالياً.'; return; }
+      box.innerHTML = data.map(o => `<div class="order-card"><div style="display:flex;justify-content:space-between"><b>👤 ${o.customer_name}</b><span style="background:#dcfce7;padding:2px 8px;border-radius:10px;font-weight:700">${o.status}</span></div><div>📞 <a href="tel:${o.phone}">${o.phone}</a> | 📍 ${o.wilaya}</div><div style="margin:6px 0;color:#334155">🛒 ${(o.items||new Array()).map(i=>`${i.name} (×${i.qty})`).join('، ')}</div><div><b>💰 الإجمالي: ${o.total_price} دج</b></div><div><button class="sm-btn bg-blue" onclick="updateOrderStatus(${o.id},'مؤكد ✅')">تأكيد</button><button class="sm-btn bg-amber" onclick="updateOrderStatus(${o.id},'تم التوصيل 🚚')">تم التوصيل</button><button class="sm-btn bg-red" onclick="deleteOrder(${o.id})">حذف</button></div></div>`).join('');
+    }
+
+    async function updateOrderStatus(id, status) { await db.from('orders').update({ status }).eq('id', id); loadOrders(); }
+    async function deleteOrder(id) { if(confirm('حذف هذا الطلب؟')) { await db.from('orders').delete().eq('id', id); loadOrders(); } }
+
+    async function addNewProduct() {
+      const name = document.getElementById('pName').value.trim(), category = document.getElementById('pCat').value.trim(), price = Number(document.getElementById('pPrice').value);
+      if (!name || !category || !price) { alert('يرجى إدخال الاسم، التصنيف، والسعر.'); return; }
+      const discVal = document.getElementById('pDisc').value;
+      const { error } = await db.from('products').insert(new Array({
+        name, category, price,
+        discount_price: discVal ? Number(discVal) : null,
+        is_bundle: document.getElementById('pBundle').value === 'true',
+        active_ingredient: document.getElementById('pIng').value.trim() || null,
+        brand: document.getElementById('pBrand').value.trim() || null,
+        description: document.getElementById('pDesc').value.trim() || null
+      }));
+      if (error) alert('خطأ: ' + error.message);
+      else { alert('✅ تمت الإضافة بنجاح!'); document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pDisc').value=''; document.getElementById('pDesc').value=''; loadProducts(); }
+    }
+
+    async function setDiscount(id, oldP) {
+      const d = prompt(`السعر الأصلي هو ${oldP} دج.\nأدخل سعر التخفيض الجديد (دج):`);
+      if (d && Number(d) > 0) { await db.from('products').update({ discount_price: Number(d) }).eq('id', id); loadProducts(); }
+    }
+    async function removeDiscount(id) { await db.from('products').update({ discount_price: null }).eq('id', id); loadProducts(); }
+    async function editPrice(id, oldP) {
+      const p = prompt('أدخل السعر الجديد (دج):', oldP);
+      if (p && Number(p) > 0) { await db.from('products').update({ price: Number(p) }).eq('id', id); loadProducts(); }
+    }
+    async function deleteProduct(id) { if(confirm('هل أنت متأكد من حذف هذا المنتج؟')) { await db.from('products').delete().eq('id', id); loadProducts(); } }
   </script>
 </body>
 </html>
