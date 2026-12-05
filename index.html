@@ -7,11 +7,9 @@
   <script>
     const s = document.createElement('script');
     s.src = 'https://unpkg.com' + '/@supabase/supabase-js@2';
-
     s.onload = () => initApp();
     document.head.appendChild(s);
   </script>
-
   <style>
     *{box-sizing:border-box;font-family:system-ui,sans-serif}
     body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:95px}
@@ -25,18 +23,24 @@
     .search-box input{width:100%;padding:12px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}
     .container{max-width:850px;margin:auto;padding:0 15px}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px}
+    .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+    .cat-card{background:#fff;border:2px solid #16a34a;border-radius:16px;padding:28px 15px;text-align:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+    .cat-card span{font-size:42px;display:block;margin-bottom:8px}
+    .cat-card b{font-size:18px;color:#15803d}
     .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}
+    .back-btn{background:#e2e8f0;color:#0f172a;border:none;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:14px;display:inline-flex;align-items:center;gap:6px}
     .badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}
     .badge.bundle{background:#fef3c7;color:#92400e}
     .badge.pest{background:#fee2e2;color:#991b1b}
     .card h3{margin:5px 0 8px;font-size:18px}
-    .meta{font-size:13px;color:#475569;margin:4px 0;line-height:1.5}
-    .desc{font-size:13px;color:#64748b;margin:10px 0;line-height:1.5}
-    .private-box{background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
-    .private-title{font-weight:700;color:#b45309;margin-bottom:6px;display:block}
+    .meta{font-size:13px;color:#475569;margin:5px 0;line-height:1.6}
+    .desc{font-size:13px;color:#64748b;margin:10px 0;line-height:1.6}
+    .private-box{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:14px;margin-top:14px;font-size:13px;line-height:1.7}
+    .private-title{font-weight:700;color:#b45309;margin-bottom:8px;display:block;font-size:14px}
     .price{font-size:19px;font-weight:700;color:#15803d}
     .old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}
-    .btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+    .btn{width:100%;background:#16a34a;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+    .btn-dark{background:#0f172a}
     .card-qty{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:6px 12px;margin-top:10px}
     .card-qty button{background:#16a34a;color:#fff;border:none;width:30px;height:30px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer}
     .cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}
@@ -48,7 +52,7 @@
     .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
     .admin-panel{display:none;background:#fff;border:2px solid #0f172a;border-radius:16px;padding:16px;margin-bottom:20px}
     .tabs{display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap}
-    .tab-btn{flex:1;min-width:90px;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;background:#e2e8f0}
+    .tab-btn{flex:1;min-width:85px;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;background:#e2e8f0}
     .tab-btn.active{background:#0f172a;color:#fff}
     .order-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px}
     .sm-btn{padding:6px 10px;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin:4px 2px 0}
@@ -87,46 +91,48 @@
       <div id="ordersTab"></div>
 
       <div id="addProductTab" style="display:none">
-        <div class="form-group"><label>اسم المنتج أو الباقة *</label><input type="text" id="pName" placeholder="مثال: مبيد فطري أو باقة الأشجار" /></div>
+        <div class="form-group"><label>اسم المنتج أو الباقة *</label><input type="text" id="pName" /></div>
         <div class="form-group"><label>النوع</label><select id="pBundle"><option value="false">منتج مفرد</option><option value="true">🎁 باقة متنوعة / عرض خاص</option></select></div>
         <div class="form-group"><label>التصنيف *</label><input type="text" id="pCat" placeholder="مثال: مبيدات، أسمدة، باقات" /></div>
-        <div class="form-group"><label>المادة الفعالة</label><input type="text" id="pIng" placeholder="المادة الفعالة (اختياري)" /></div>
-        <div class="form-group"><label>العلامة التجارية</label><input type="text" id="pBrand" placeholder="العلامة التجارية (اختياري)" /></div>
-        <div class="form-group"><label>السعر الأصلي (دج) *</label><input type="number" id="pPrice" placeholder="2500" /></div>
-        <div class="form-group"><label>سعر التخفيض (اختياري)</label><input type="number" id="pDisc" placeholder="2000" /></div>
+        <div class="form-group"><label>المادة الفعالة</label><input type="text" id="pIng" /></div>
+        <div class="form-group"><label>العلامة التجارية</label><input type="text" id="pBrand" /></div>
+        <div class="form-group"><label>السعر الأصلي (دج) *</label><input type="number" id="pPrice" /></div>
+        <div class="form-group"><label>سعر التخفيض (اختياري)</label><input type="number" id="pDisc" /></div>
         <div class="form-group"><label>الوصف ومحتوى الباقة</label><textarea id="pDesc" rows="2"></textarea></div>
         <button class="btn" onclick="addNewProduct()">حفظ ونشر في المتجر ✅</button>
       </div>
       <div id="addCropTab" style="display:none">
-        <div class="form-group"><label>الفئة *</label><input type="text" id="cCat" placeholder="مثال: أشجار مثمرة، خضروات، بقوليات" /></div>
+        <div class="form-group"><label>التصنيف الرئيسي *</label><select id="cCat"><option value="خضر">🥬 خضر</option><option value="فواكه">🍎 فواكه</option></select></div>
         <div class="form-group"><label>اسم المحصول *</label><input type="text" id="cName" placeholder="مثال: الطماطم، البطاطا، التفاح" /></div>
         <div class="form-group"><label>الاسم العلمي</label><input type="text" id="cSci" placeholder="Solanum lycopersicum" /></div>
-        <div class="form-group"><label>التسمية المحلية</label><input type="text" id="cLocal" placeholder="التسمية المحلية في المنطقة" /></div>
+        <div class="form-group"><label>التسمية المحلية</label><input type="text" id="cLocal" /></div>
         <div class="form-group"><label>المنطقة</label><input type="text" id="cReg" placeholder="مثال: سهل متيجة" /></div>
-        <div class="form-group"><label>معلومات عامة</label><textarea id="cInfo" rows="2"></textarea></div>
+        <div class="form-group"><label>وصف المحصول</label><textarea id="cInfo" rows="2"></textarea></div>
+        <div class="form-group"><label>المصطلحات المرتبطة به</label><textarea id="cTerms" rows="2" placeholder="مثال: الباذنجانيات، الزراعة المحمية..."></textarea></div>
         <button class="btn" onclick="addNewCrop()">حفظ المحصول 🌾</button>
       </div>
 
       <div id="addPestTab" style="display:none">
         <div class="form-group"><label>المحصول التابع له *</label><select id="pestCropSelect"></select></div>
-        <div class="form-group"><label>نوع الآفة *</label><select id="pestType"><option value="مرض فطري">مرض فطري</option><option value="مرض بكتيري">مرض بكتيري</option><option value="مرض فيروسي">مرض فيروسي</option><option value="آفة حشرية">آفة حشرية</option><option value="أكاروس / حلم">أكاروس / حلم</option><option value="نيماتودا">نيماتودا</option><option value="أعشاب ضارة">أعشاب ضارة</option></select></div>
-        <div class="form-group"><label>اسم المرض أو الآفة *</label><input type="text" id="pestName" /></div>
+        <div class="form-group"><label>القسم في العيادة *</label><select id="pestType"><option value="الآفات الحشرية والحيوانية">🐛 الآفات الحشرية والحيوانية</option><option value="الأمراض النباتية">🦠 الأمراض النباتية</option><option value="الأدغال والحشائش الضارة">🌿 الأدغال والحشائش الضارة</option></select></div>
+        <div class="form-group"><label>اسم المرض / الآفة / العشبة *</label><input type="text" id="pestName" /></div>
         <div class="form-group"><label>الاسم العلمي</label><input type="text" id="pestSci" /></div>
-        <div class="form-group"><label>التسمية المحلية</label><input type="text" id="pestLocal" /></div>
-        <div class="form-group"><label>المنطقة</label><input type="text" id="pestReg" placeholder="مثال: سهل متيجة" /></div>
+        <div class="form-group"><label>الاسم المحلي</label><input type="text" id="pestLocal" /></div>
+        <div class="form-group"><label>منطقة التواجد</label><input type="text" id="pestReg" placeholder="مثال: سهل متيجة" /></div>
+        <div class="form-group"><label>نوع المحاصيل التي تصيبها</label><input type="text" id="pestAff" placeholder="مثال: الطماطم، الفلفل، البطاطا" /></div>
         <hr style="margin:15px 0;border:1px dashed #f59e0b" />
-        <b style="color:#b45309;font-size:13px">🔒 البيانات التقنية الخاصة (تظهر للمدير فقط):</b>
-        <div class="form-group"><label>الأسباب والظروف الملائمة</label><textarea id="privCauses" rows="2"></textarea></div>
-        <div class="form-group"><label>الأعراض</label><textarea id="privSymp" rows="2"></textarea></div>
-        <div class="form-group"><label>وقت الإصابة</label><input type="text" id="privInfTime" /></div>
-        <div class="form-group"><label>وقت الفحص</label><input type="text" id="privInspTime" /></div>
+        <b style="color:#b45309;font-size:13px">🔒 البيانات التقنية الخاصة (تظهر للخبراء عند تسجيل الدخول فقط):</b>
+        <div class="form-group"><label>الأسباب والظروف المحفزة</label><textarea id="privCauses" rows="2"></textarea></div>
+        <div class="form-group"><label>أعراض الإصابة</label><textarea id="privSymp" rows="2"></textarea></div>
+        <div class="form-group"><label>زمن الإصابة</label><input type="text" id="privInfTime" /></div>
+        <div class="form-group"><label>زمن الفحص</label><input type="text" id="privInspTime" /></div>
         <div class="form-group"><label>طرق الفحص</label><textarea id="privInspMeth" rows="2"></textarea></div>
-        <div class="form-group"><label>طرق أخذ العينات</label><textarea id="privSampMeth" rows="2"></textarea></div>
+        <div class="form-group"><label>طرق أخذ العينة</label><textarea id="privSampMeth" rows="2"></textarea></div>
         <div class="form-group"><label>إرشادات حفظ العينة</label><textarea id="privSampPres" rows="2"></textarea></div>
         <div class="form-group"><label>الحد الاقتصادي الحرج</label><input type="text" id="privThresh" /></div>
-        <div class="form-group"><label>التأثير على النبات</label><textarea id="privImpact" rows="2"></textarea></div>
-        <div class="form-group"><label>طرق المكافحة والعلاج</label><textarea id="privControl" rows="3"></textarea></div>
-        <button class="btn" onclick="addNewPest()">حفظ الآفة والبيانات التقنية ✅</button>
+        <div class="form-group"><label>الأثر على النبات</label><textarea id="privImpact" rows="2"></textarea></div>
+        <div class="form-group"><label>طرق المكافحة</label><textarea id="privControl" rows="3"></textarea></div>
+        <button class="btn" onclick="addNewPest()">حفظ البيانات في العيادة ✅</button>
       </div>
     </div>
 
@@ -135,12 +141,7 @@
     </div>
 
     <div id="clinicSection" style="display:none">
-      <div style="margin-bottom:14px">
-        <select id="cropFilterSelect" onchange="renderClinic()" style="width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;font-weight:700">
-          <option value="all">🌾 عرض كل المحاصيل والآفات</option>
-        </select>
-      </div>
-      <div id="clinicGrid" class="grid"></div>
+      <div id="clinicView"></div>
     </div>
   </div>
 
@@ -175,6 +176,7 @@
     const SUPABASE_URL = 'https://awhyzbgyqymjrjfmnmcw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
     let db, allProducts = [], allCrops = [], allPests = [], cart = [], isAdmin = false, currentSection = 'store';
+    let clinicState = { step: 'cats', cat: null, cropId: null, pestCat: null, pestId: null };
 
     async function initApp() {
       db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -201,17 +203,13 @@
         allPests = publicPests;
       }
 
-      populateCropDropdowns();
+      const addSel = document.getElementById('pestCropSelect');
+      if (addSel) {
+        addSel.innerHTML = allCrops.map(c => `<option value="${c.id}">${c.name} (${c.category})</option>`).join('') || `<option value="">أضف محصولاً أولاً</option>`;
+      }
+
       renderProducts(allProducts);
       renderClinic();
-    }
-
-    function populateCropDropdowns() {
-      const filterSel = document.getElementById('cropFilterSelect');
-      const addSel = document.getElementById('pestCropSelect');
-      const opts = allCrops.map(c => `<option value="${c.id}">${c.name} (${c.category})</option>`).join('');
-      filterSel.innerHTML = `<option value="all">🌾 عرض كل المحاصيل والآفات</option>` + opts;
-      if (addSel) addSel.innerHTML = opts || `<option value="">أضف محصولاً أولاً</option>`;
     }
 
     function switchSection(sec) {
@@ -220,10 +218,12 @@
       document.getElementById('clinicSection').style.display = sec === 'clinic' ? 'block' : 'none';
       document.getElementById('navStore').className = 'nav-btn ' + (sec === 'store' ? 'active' : '');
       document.getElementById('navClinic').className = 'nav-btn ' + (sec === 'clinic' ? 'active' : '');
+      document.getElementById('searchInput').value = '';
       document.getElementById('searchInput').placeholder = sec === 'store'
         ? '🔍 ابحث باسم المنتج، المادة الفعالة، أو العلامة...'
-        : '🔍 ابحث عن محصول، مرض، آفة، أو اسم علمي...';
-      handleSearch();
+        : '🔍 ابحث السريع عن أي مرض، آفة، محصول، أو اسم علمي...';
+      if (sec === 'clinic') { clinicState = { step: 'cats', cat: null, cropId: null, pestCat: null, pestId: null }; renderClinic(); }
+      else renderProducts(allProducts);
     }
 
     function handleSearch() {
@@ -251,58 +251,137 @@
         return `<div class="card"><span class="badge ${p.is_bundle?'bundle':''}">${p.is_bundle?'🎁 باقة وعرض':p.category}</span><h3>${p.name}</h3><div class="meta">🧪 <b>المادة الفعالة:</b> ${p.active_ingredient||'غير محدد'}</div><div class="meta">🏷️ <b>العلامة:</b> ${p.brand||'غير محدد'}</div><p class="desc">${p.description||''}</p><div>${p.discount_price?`<span class="price">${p.discount_price} دج</span><span class="old-price">${p.price} دج</span>`:`<span class="price">${p.price} دج</span>`}</div>${actionHTML}${adminCtrls}</div>`;
       }).join('');
     }
+    function goClinic(step, param = null) {
+      document.getElementById('searchInput').value = '';
+      if (step === 'cats') clinicState = { step: 'cats', cat: null, cropId: null, pestCat: null, pestId: null };
+      if (step === 'crops') clinicState = { ...clinicState, step: 'crops', cat: param, cropId: null, pestCat: null, pestId: null };
+      if (step === 'cropDetail') clinicState = { ...clinicState, step: 'cropDetail', cropId: param, pestCat: null, pestId: null };
+      if (step === 'pestCats') clinicState = { ...clinicState, step: 'pestCats', pestCat: null, pestId: null };
+      if (step === 'pestList') clinicState = { ...clinicState, step: 'pestList', pestCat: param, pestId: null };
+      if (step === 'pestDetail') clinicState = { ...clinicState, step: 'pestDetail', pestId: param };
+      renderClinic();
+    }
+
+    function renderPestDetailCard(p) {
+      const crop = allCrops.find(c => c.id === p.crop_id);
+      const priv = p.private;
+      const privateHTML = (isAdmin && priv) ? `
+        <div class="private-box">
+          <span class="private-title">🔒 البيانات التقنية والسرية (خاصة بالخبراء عند تسجيل الدخول):</span>
+          ${priv.causes_conditions ? `<div><b>🌡️ الأسباب والظروف المحفزة:</b> ${priv.causes_conditions}</div>` : ''}
+          ${priv.symptoms ? `<div><b>🔍 أعراض الإصابة:</b> ${priv.symptoms}</div>` : ''}
+          ${priv.infection_time ? `<div><b>📅 زمن الإصابة:</b> ${priv.infection_time}</div>` : ''}
+          ${priv.inspection_time ? `<div><b>⏱️ زمن الفحص:</b> ${priv.inspection_time}</div>` : ''}
+          ${priv.inspection_methods ? `<div><b>👁️ طرق الفحص:</b> ${priv.inspection_methods}</div>` : ''}
+          ${priv.sampling_methods ? `<div><b>🧪 طرق أخذ العينة:</b> ${priv.sampling_methods}</div>` : ''}
+          ${priv.sample_preservation ? `<div><b>🧊 إرشادات حفظ العينة:</b> ${priv.sample_preservation}</div>` : ''}
+          ${priv.economic_threshold ? `<div><b>⚠️ الحد الاقتصادي الحرج:</b> ${priv.economic_threshold}</div>` : ''}
+          ${priv.plant_impact ? `<div><b>🥀 الأثر على النبات:</b> ${priv.plant_impact}</div>` : ''}
+          ${priv.control_methods ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d97706"><b>💊 طرق المكافحة:</b> ${priv.control_methods}</div>` : ''}
+        </div>` : '';
+
+      const adminDel = isAdmin ? `<div style="margin-top:10px"><button class="sm-btn bg-red" onclick="deletePest(${p.id})">حذف هذه الآفة 🗑️</button></div>` : '';
+
+      return `<div class="card">
+        <span class="badge pest">${p.pest_type || 'آفة / مرض'}</span>
+        <h3>${p.name}</h3>
+        <div class="meta">🧬 <b>الاسم العلمي:</b> <i>${p.scientific_name || 'غير محدد'}</i></div>
+        <div class="meta">🗣️ <b>الاسم المحلي:</b> ${p.local_name || 'غير محدد'}</div>
+        <div class="meta">📍 <b>منطقة التواجد:</b> ${p.region || 'غير محدد'}</div>
+        <div class="meta">🌾 <b>نوع المحاصيل التي تصيبها:</b> ${p.affected_crops || (crop ? crop.name : 'غير محدد')}</div>
+        ${privateHTML}
+        ${adminDel}
+      </div>`;
+    }
+
     function renderClinic(q = '') {
-      const grid = document.getElementById('clinicGrid');
-      const selectedCrop = document.getElementById('cropFilterSelect').value;
+      const view = document.getElementById('clinicView');
       const query = q || document.getElementById('searchInput').value.toLowerCase().trim();
 
-      let filtered = allPests.filter(p => {
-        const crop = allCrops.find(c => c.id === p.crop_id);
-        const matchCrop = selectedCrop === 'all' || String(p.crop_id) === selectedCrop;
-        const matchText = !query ||
-          (p.name && p.name.toLowerCase().includes(query)) ||
-          (p.scientific_name && p.scientific_name.toLowerCase().includes(query)) ||
-          (p.local_name && p.local_name.toLowerCase().includes(query)) ||
-          (crop && crop.name.toLowerCase().includes(query));
-        return matchCrop && matchText;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد أمراض أو آفات مسجلة مطابقة للبحث.</div>';
+      if (query) {
+        const matches = allPests.filter(p => {
+          const crop = allCrops.find(c => c.id === p.crop_id);
+          return (p.name && p.name.toLowerCase().includes(query)) ||
+            (p.scientific_name && p.scientific_name.toLowerCase().includes(query)) ||
+            (p.local_name && p.local_name.toLowerCase().includes(query)) ||
+            (crop && crop.name.toLowerCase().includes(query));
+        });
+        view.innerHTML = matches.length
+          ? `<div class="grid">${matches.map(p => renderPestDetailCard(p)).join('')}</div>`
+          : `<div style="text-align:center;padding:30px">لا توجد نتائج مطابقة للبحث.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
-        const crop = allCrops.find(c => c.id === p.crop_id);
-        const priv = p.private;
-        const privateHTML = (isAdmin && priv) ? `
-          <div class="private-box">
-            <span class="private-title">🔒 البيانات التقنية والسرية (للمهندس الفلاحي):</span>
-            ${priv.causes_conditions ? `<div><b>🌡️ الأسباب والظروف:</b> ${priv.causes_conditions}</div>` : ''}
-            ${priv.symptoms ? `<div><b>🔍 الأعراض:</b> ${priv.symptoms}</div>` : ''}
-            ${priv.infection_time ? `<div><b>📅 وقت الإصابة:</b> ${priv.infection_time}</div>` : ''}
-            ${priv.inspection_time ? `<div><b>⏱️ وقت الفحص:</b> ${priv.inspection_time}</div>` : ''}
-            ${priv.inspection_methods ? `<div><b>👁️ طرق الفحص:</b> ${priv.inspection_methods}</div>` : ''}
-            ${priv.sampling_methods ? `<div><b>🧪 أخذ العينات:</b> ${priv.sampling_methods}</div>` : ''}
-            ${priv.sample_preservation ? `<div><b>🧊 حفظ العينة:</b> ${priv.sample_preservation}</div>` : ''}
-            ${priv.economic_threshold ? `<div><b>⚠️ الحد الاقتصادي الحرج:</b> ${priv.economic_threshold}</div>` : ''}
-            ${priv.plant_impact ? `<div><b>🥀 التأثير على النبات:</b> ${priv.plant_impact}</div>` : ''}
-            ${priv.control_methods ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d97706"><b>💊 طرق المكافحة:</b> ${priv.control_methods}</div>` : ''}
-          </div>` : '';
-
-        const adminDel = isAdmin ? `<div style="margin-top:8px"><button class="sm-btn bg-red" onclick="deletePest(${p.id})">حذف الآفة 🗑️</button></div>` : '';
-
-        return `<div class="card">
-          <span class="badge pest">${p.pest_type || 'آفة / مرض'}</span>
-          <h3>${p.name}</h3>
-          <div class="meta">🌾 <b>المحصول:</b> ${crop ? crop.name : 'غير محدد'}</div>
-          <div class="meta">🧬 <b>الاسم العلمي:</b> <i>${p.scientific_name || 'غير محدد'}</i></div>
-          <div class="meta">🗣️ <b>التسمية المحلية:</b> ${p.local_name || 'غير محدد'}</div>
-          <div class="meta">📍 <b>المنطقة:</b> ${p.region || 'غير محدد'}</div>
-          ${privateHTML}
-          ${adminDel}
-        </div>`;
-      }).join('');
+      if (clinicState.step === 'cats') {
+        view.innerHTML = `
+          <div class="cat-grid">
+            <div class="cat-card" onclick="goClinic('crops','خضر')"><span>🥬</span><b>خضر</b></div>
+            <div class="cat-card" onclick="goClinic('crops','فواكه')"><span>🍎</span><b>فواكه</b></div>
+          </div>`;
+      } else if (clinicState.step === 'crops') {
+        const list = allCrops.filter(c => c.category === clinicState.cat);
+        view.innerHTML = `
+          <button class="back-btn" onclick="goClinic('cats')">→ رجوع إلى (خضر / فواكه)</button>
+          <h3 style="margin:0 0 12px">${clinicState.cat === 'خضر' ? '🥬 قائمة الخضر' : '🍎 قائمة الفواكه'}</h3>
+          ${list.length ? `<div class="grid">${list.map(c => `
+            <div class="card" style="cursor:pointer" onclick="goClinic('cropDetail',${c.id})">
+              <span class="badge">${c.category}</span>
+              <h3>${c.name}</h3>
+              <div class="meta">🧬 <i>${c.scientific_name || ''}</i></div>
+              <button class="btn" style="margin-top:8px">فتح بطاقة المحصول والآفات ←</button>
+            </div>`).join('')}</div>` : '<div class="card">لا توجد محاصيل مضافة في هذا القسم بعد.</div>'}`;
+      } else if (clinicState.step === 'cropDetail') {
+        const c = allCrops.find(x => x.id === clinicState.cropId);
+        if (!c) { goClinic('cats'); return; }
+        view.innerHTML = `
+          <button class="back-btn" onclick="goClinic('crops','${c.category}')">→ رجوع إلى ${c.category}</button>
+          <div class="card">
+            <span class="badge">${c.category}</span>
+            <h2>${c.name}</h2>
+            <div class="meta">🧬 <b>الاسم العلمي:</b> <i>${c.scientific_name || 'غير محدد'}</i></div>
+            <div class="meta">🗣️ <b>التسمية المحلية:</b> ${c.local_name || 'غير محدد'}</div>
+            <div class="meta">📍 <b>المنطقة:</b> ${c.region || 'غير محدد'}</div>
+            <div class="meta">📝 <b>الوصف:</b> ${c.general_info || 'لا يوجد وصف مضاف'}</div>
+            <div class="meta">🏷️ <b>المصطلحات المرتبطة به:</b> ${c.related_terms || 'غير محدد'}</div>
+            <button class="btn btn-dark" style="margin-top:16px" onclick="goClinic('pestCats')">🔬 الآفات والأمراض النباتية الخاصة بالمحصول ←</button>
+          </div>`;
+      } else if (clinicState.step === 'pestCats') {
+        const c = allCrops.find(x => x.id === clinicState.cropId);
+        view.innerHTML = `
+          <button class="back-btn" onclick="goClinic('cropDetail',${c.id})">→ رجوع إلى بطاقة ${c.name}</button>
+          <h3 style="margin:0 0 12px">🔬 الآفات والأمراض النباتية لمحصول: ${c.name}</h3>
+          <div class="grid">
+            <div class="card" style="cursor:pointer;text-align:center" onclick="goClinic('pestList','الآفات الحشرية والحيوانية')">
+              <div style="font-size:34px">🐛</div><h3>الآفات الحشرية والحيوانية</h3>
+            </div>
+            <div class="card" style="cursor:pointer;text-align:center" onclick="goClinic('pestList','الأمراض النباتية')">
+              <div style="font-size:34px">🦠</div><h3>الأمراض النباتية</h3>
+            </div>
+            <div class="card" style="cursor:pointer;text-align:center" onclick="goClinic('pestList','الأدغال والحشائش الضارة')">
+              <div style="font-size:34px">🌿</div><h3>الأدغال والحشائش الضارة</h3>
+            </div>
+          </div>`;
+      } else if (clinicState.step === 'pestList') {
+        const c = allCrops.find(x => x.id === clinicState.cropId);
+        const list = allPests.filter(p => p.crop_id === clinicState.cropId && p.pest_type === clinicState.pestCat);
+        view.innerHTML = `
+          <button class="back-btn" onclick="goClinic('pestCats')">→ رجوع إلى أقسام الآفات</button>
+          <h3 style="margin:0 0 12px">${clinicState.pestCat} (${c.name})</h3>
+          ${list.length ? `<div class="grid">${list.map(p => `
+            <div class="card" style="cursor:pointer" onclick="goClinic('pestDetail',${p.id})">
+              <span class="badge pest">${p.pest_type}</span>
+              <h3>${p.name}</h3>
+              <div class="meta">🧬 <i>${p.scientific_name || ''}</i></div>
+              <div class="meta">🗣️ ${p.local_name || ''}</div>
+              <button class="btn" style="margin-top:8px">عرض التفاصيل الكاملة ←</button>
+            </div>`).join('')}</div>` : '<div class="card">لا توجد عناصر مسجلة في هذا القسم لهذا المحصول بعد.</div>'}`;
+      } else if (clinicState.step === 'pestDetail') {
+        const p = allPests.find(x => x.id === clinicState.pestId);
+        if (!p) { goClinic('pestCats'); return; }
+        view.innerHTML = `
+          <button class="back-btn" onclick="goClinic('pestList','${p.pest_type}')">→ رجوع إلى القائمة</button>
+          ${renderPestDetailCard(p)}`;
+      }
     }
 
     function addToCart(id) {
@@ -326,7 +405,7 @@
       document.getElementById('cartSummary').innerText = `🛒 السلة (${qty}) - ${tot} دج`;
       document.getElementById('modalTotal').innerText = `${tot} دج`;
       document.getElementById('cartItemsList').innerHTML = cart.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e2e8f0"><div><b>${x.name}</b><br><small>${x.price} دج × ${x.qty}</small></div><div><button onclick="changeQty(${x.id},-1)">-</button> <b style="margin:0 6px">${x.qty}</b> <button onclick="changeQty(${x.id},1)">+</button> <button class="sm-btn bg-red" onclick="removeItem(${x.id})">حذف</button></div></div>`).join('');
-      handleSearch();
+      if (currentSection === 'store') handleSearch();
     }
 
     function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
@@ -357,13 +436,8 @@
       btn.disabled = true; btn.innerText = 'جاري الدخول...';
       const { error } = await db.auth.signInWithPassword({ email, password });
       btn.disabled = false; btn.innerText = 'تسجيل الدخول';
-      if (error) {
-        alert('بيانات الدخول غير صحيحة: ' + error.message);
-      } else {
-        document.getElementById('loginModal').style.display = 'none';
-        enableAdminUI();
-        await loadAllData();
-      }
+      if (error) { alert('بيانات الدخول غير صحيحة: ' + error.message); }
+      else { document.getElementById('loginModal').style.display = 'none'; enableAdminUI(); await loadAllData(); }
     }
 
     function enableAdminUI() {
@@ -374,22 +448,19 @@
     }
 
     async function logoutAdmin() {
-      await db.auth.signOut();
-      isAdmin = false;
+      await db.auth.signOut(); isAdmin = false;
       document.getElementById('adminToggleBtn').innerText = '🔐 دخول الإدارة';
       document.getElementById('adminPanel').style.display = 'none';
       await loadAllData();
     }
 
     function switchTab(t) {
-      document.getElementById('ordersTab').style.display = t === 'orders' ? 'block' : 'none';
-      document.getElementById('addProductTab').style.display = t === 'products' ? 'block' : 'none';
-      document.getElementById('addCropTab').style.display = t === 'crops' ? 'block' : 'none';
-      document.getElementById('addPestTab').style.display = t === 'pests' ? 'block' : 'none';
-      document.getElementById('tOrders').className = 'tab-btn ' + (t === 'orders' ? 'active' : '');
-      document.getElementById('tProducts').className = 'tab-btn ' + (t === 'products' ? 'active' : '');
-      document.getElementById('tCrops').className = 'tab-btn ' + (t === 'crops' ? 'active' : '');
-      document.getElementById('tPests').className = 'tab-btn ' + (t === 'pests' ? 'active' : '');
+      ['orders','products','crops','pests'].forEach(k => {
+        const el = document.getElementById(k === 'orders' ? 'ordersTab' : k === 'products' ? 'addProductTab' : k === 'crops' ? 'addCropTab' : 'addPestTab');
+        const btn = document.getElementById('t' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (el) el.style.display = t === k ? 'block' : 'none';
+        if (btn) btn.className = 'tab-btn ' + (t === k ? 'active' : '');
+      });
     }
 
     async function loadOrders() {
@@ -407,19 +478,14 @@
       if (!name || !category || !price) { alert('يرجى إدخال الاسم، التصنيف، والسعر.'); return; }
       const discVal = document.getElementById('pDisc').value;
       const { error } = await db.from('products').insert([{
-        name, category, price,
-        discount_price: discVal ? Number(discVal) : null,
+        name, category, price, discount_price: discVal ? Number(discVal) : null,
         is_bundle: document.getElementById('pBundle').value === 'true',
         active_ingredient: document.getElementById('pIng').value.trim() || null,
         brand: document.getElementById('pBrand').value.trim() || null,
         description: document.getElementById('pDesc').value.trim() || null
       }]);
       if (error) alert('خطأ: ' + error.message);
-      else {
-        alert('✅ تمت إضافة المنتج بنجاح!');
-        ['pName','pCat','pIng','pBrand','pPrice','pDisc','pDesc'].forEach(id => document.getElementById(id).value = '');
-        await loadAllData();
-      }
+      else { alert('✅ تمت إضافة المنتج بنجاح!'); ['pName','pCat','pIng','pBrand','pPrice','pDisc','pDesc'].forEach(id => document.getElementById(id).value = ''); await loadAllData(); }
     }
 
     async function setDiscount(id, oldPrice) {
@@ -432,22 +498,22 @@
       if (val && !isNaN(val)) { await db.from('products').update({ price: Number(val) }).eq('id', id); await loadAllData(); }
     }
     async function deleteProduct(id) { if(confirm('حذف هذا المنتج نهائياً؟')) { await db.from('products').delete().eq('id', id); await loadAllData(); } }
-
     async function addNewCrop() {
-      const category = document.getElementById('cCat').value.trim();
+      const category = document.getElementById('cCat').value;
       const name = document.getElementById('cName').value.trim();
-      if (!category || !name) { alert('يرجى إدخال الفئة واسم المحصول.'); return; }
+      if (!name) { alert('يرجى إدخال اسم المحصول.'); return; }
       const { error } = await db.from('crops').insert([{
         category, name,
         scientific_name: document.getElementById('cSci').value.trim() || null,
         local_name: document.getElementById('cLocal').value.trim() || null,
         region: document.getElementById('cReg').value.trim() || null,
-        general_info: document.getElementById('cInfo').value.trim() || null
+        general_info: document.getElementById('cInfo').value.trim() || null,
+        related_terms: document.getElementById('cTerms').value.trim() || null
       }]);
       if (error) alert('خطأ: ' + error.message);
       else {
         alert('✅ تم حفظ المحصول بنجاح!');
-        ['cCat','cName','cSci','cLocal','cReg','cInfo'].forEach(id => document.getElementById(id).value = '');
+        ['cName','cSci','cLocal','cReg','cInfo','cTerms'].forEach(id => document.getElementById(id).value = '');
         await loadAllData();
       }
     }
@@ -459,12 +525,11 @@
       if (!crop_id || !name) { alert('يرجى اختيار المحصول وإدخال اسم المرض أو الآفة.'); return; }
 
       const { data: pubData, error: pubErr } = await db.from('pests_public').insert([{
-        crop_id: Number(crop_id),
-        pest_type,
-        name,
+        crop_id: Number(crop_id), pest_type, name,
         scientific_name: document.getElementById('pestSci').value.trim() || null,
         local_name: document.getElementById('pestLocal').value.trim() || null,
-        region: document.getElementById('pestReg').value.trim() || null
+        region: document.getElementById('pestReg').value.trim() || null,
+        affected_crops: document.getElementById('pestAff').value.trim() || null
       }]).select().single();
 
       if (pubErr) { alert('خطأ في حفظ البيانات العامة: ' + pubErr.message); return; }
@@ -486,7 +551,7 @@
       if (privErr) alert('تم حفظ البيانات العامة ولكن حدث خطأ في البيانات السرية: ' + privErr.message);
       else {
         alert('✅ تم حفظ الآفة وبياناتها العامة والتقنية بنجاح!');
-        ['pestName','pestSci','pestLocal','pestReg','privCauses','privSymp','privInfTime','privInspTime','privInspMeth','privSampMeth','privSampPres','privThresh','privImpact','privControl'].forEach(id => document.getElementById(id).value = '');
+        ['pestName','pestSci','pestLocal','pestReg','pestAff','privCauses','privSymp','privInfTime','privInspTime','privInspMeth','privSampMeth','privSampPres','privThresh','privImpact','privControl'].forEach(id => document.getElementById(id).value = '');
         await loadAllData();
       }
     }
