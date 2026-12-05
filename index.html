@@ -567,5 +567,255 @@ ${p.life_cycle ? `<div class="meta">🔄 <b>دورة الحياة:</b> ${p.life_
       }
     }
   </script>
+<!-- بداية الجولة التعريفية الترحيبية لمنصة Smart Agri Services -->
+<style>
+  #smart-agri-onboarding {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    direction: rtl;
+  }
+  .sa-modal {
+    background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+    border: 2px solid #bbf7d0;
+    border-radius: 20px;
+    max-width: 540px;
+    width: 100%;
+    padding: 28px 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+    animation: saFadeIn 0.35s ease-out;
+  }
+  @keyframes saFadeIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .sa-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .sa-brand-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #86efac;
+  }
+  .sa-skip-btn {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  .sa-skip-btn:hover { color: #0f172a; text-decoration: underline; }
+  .sa-icon-box {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 16px;
+    box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25);
+  }
+  .sa-title {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 6px;
+    line-height: 1.4;
+  }
+  .sa-subtitle {
+    color: #16a34a;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 14px;
+    letter-spacing: 0.3px;
+  }
+  .sa-text {
+    color: #334155;
+    font-size: 15.5px;
+    line-height: 1.8;
+    text-align: center;
+    margin: 0 0 24px;
+    min-height: 105px;
+  }
+  .sa-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .sa-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: all 0.3s ease;
+  }
+  .sa-dot.active {
+    width: 28px;
+    background: #16a34a;
+  }
+  .sa-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .sa-btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .sa-btn-prev {
+    background: #f1f5f9;
+    color: #475569;
+  }
+  .sa-btn-prev:hover:not(:disabled) { background: #e2e8f0; }
+  .sa-btn-prev:disabled { opacity: 0.35; cursor: not-allowed; }
+  .sa-btn-next {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    flex: 1;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+  }
+  .sa-btn-next:hover { filter: brightness(1.06); transform: translateY(-1px); }
+</style>
+
+<div id="smart-agri-onboarding" style="display: none;">
+  <div class="sa-modal">
+    <div class="sa-top-bar">
+      <span class="sa-brand-badge">🌱 Smart Agri Services | Les Frères Seghir</span>
+      <button class="sa-skip-btn" onclick="closeSmartAgriIntro()">تخطي الشرح ✕</button>
+    </div>
+
+    <div id="sa-step-icon" class="sa-icon-box">🌿</div>
+    <h2 id="sa-step-title" class="sa-title"></h2>
+    <div id="sa-step-sub" class="sa-subtitle"></div>
+    <p id="sa-step-desc" class="sa-text"></p>
+
+    <div id="sa-dots-container" class="sa-dots"></div>
+
+    <div class="sa-actions">
+      <button id="sa-prev-btn" class="sa-btn sa-btn-prev" onclick="changeSaStep(-1)">→ السابق</button>
+      <button id="sa-next-btn" class="sa-btn sa-btn-next" onclick="changeSaStep(1)">التالي ←</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const saSteps = [
+    {
+      icon: "🌱",
+      title: "الصيدلة للخدمات الفلاحية الذكية والعيادة الزراعية",
+      sub: "Smart Agri-Services Pharmacy & Agricultural Clinic",
+      desc: "مرحباً بك في أول منصة رقمية متكاملة في سهل متيجة تزاوج بين بيع المستلزمات والأدوية الفلاحية ومفهوم العيادة الزراعية الحديثة؛ لنقل الفلاح من العشوائية والتخمين البصري إلى الفلاحة الدقيقة (Precision Agriculture) المبنية على العلم والنتيجة."
+    },
+    {
+      icon: "🔬",
+      title: "من العلاج المتأخر إلى الوقاية الاستباقية",
+      sub: "Proactive Agriculture & Smart Diagnosis",
+      desc: "ننطلق معك من التشخيص العلمي الدقيق وفحص عينات التربة والنباتات لرصد الآفات والأمراض قبل تفشيها، وتحديد الاحتياجات الغذائية والعلاجية بدقة لتجنب تلف المحصول وهدر المال."
+    },
+    {
+      icon: "📚",
+      title: "موسوعة المحاصيل والآفات لسهل متيجة",
+      sub: "قاعدة بيانات مرجعية للفلاحين والباحثين",
+      desc: "تصفح دليلاً شاملاً يضم عشرات المحاصيل (الخضر والفواكه)، التسميات العلمية والمحلية المتداولة في منطقة متيجة، ومئات الآفات الحشرية والأمراض الفطرية والأدغال مع دورة حياتها وطرق تمييزها."
+    },
+    {
+      icon: "🛒",
+      title: "المتجر الفلاحي الاستشاري الموجه",
+      sub: "Consultative Selling — نبيع الحل والنتيجة لا مجرد منتج",
+      desc: "تسوّق من مجموعة منتقاة من الأدوية الفلاحية، الأسمدة الذكية، البذور، ومستلزمات الري الحديث، مع توجيه علمي يضمن لك المنتج الأصلي والجرعة الأنسب وفترة الأمان لحماية جودة محصولك."
+    },
+    {
+      icon: "🩺",
+      title: "بإشراف فريق مختص في حماية النباتات والتسيير",
+      sub: "تحت إشراف مهندسة دولة في حماية النباتات ومختص في التنظيم والتسيير",
+      desc: "سواء كنت فلاحاً تبحث عن حماية مزرعتك، أو طالباً وباحثاً في العلوم الفلاحية، منصتنا تضع الخبرة الميدانية والعلمية بين يديك. اضغط الآن لبدء الاستكشاف!"
+    }
+  ];
+
+  let currentSaStep = 0;
+
+  function renderSaStep() {
+    const step = saSteps[currentSaStep];
+    document.getElementById("sa-step-icon").textContent = step.icon;
+    document.getElementById("sa-step-title").textContent = step.title;
+    document.getElementById("sa-step-sub").textContent = step.sub;
+    document.getElementById("sa-step-desc").textContent = step.desc;
+
+    // تحديث النقاط
+    const dotsContainer = document.getElementById("sa-dots-container");
+    dotsContainer.innerHTML = saSteps.map((_, idx) =>
+      `<span class="sa-dot ${idx === currentSaStep ? 'active' : ''}"></span>`
+    ).join("");
+
+    // تحديث الأزرار
+    document.getElementById("sa-prev-btn").disabled = (currentSaStep === 0);
+    const nextBtn = document.getElementById("sa-next-btn");
+    if (currentSaStep === saSteps.length - 1) {
+      nextBtn.textContent = "دخول المنصة 🚀";
+    } else {
+      nextBtn.textContent = "التالي ←";
+    }
+  }
+
+  function changeSaStep(direction) {
+    if (direction === 1 && currentSaStep === saSteps.length - 1) {
+      closeSmartAgriIntro();
+      return;
+    }
+    currentSaStep = Math.max(0, Math.min(saSteps.length - 1, currentSaStep + direction));
+    renderSaStep();
+  }
+
+  function closeSmartAgriIntro() {
+    document.getElementById("smart-agri-onboarding").style.display = "none";
+    localStorage.setItem("smart_agri_intro_seen", "true");
+  }
+
+  // دالة لإعادة فتح الجولة التعريفية عند الضغط على زر "عن المنصة" في الموقع
+  function openSmartAgriIntro() {
+    currentSaStep = 0;
+    renderSaStep();
+    document.getElementById("smart-agri-onboarding").style.display = "flex";
+  }
+
+  // إظهار الجولة تلقائياً عند أول زيارة للمنصة
+  window.addEventListener("DOMContentLoaded", () => {
+    if (!localStorage.getItem("smart_agri_intro_seen")) {
+      openSmartAgriIntro();
+    }
+  });
+</script>
+<!-- نهاية الجولة التعريفية الترحيبية -->
+  
 </body>
 </html>
