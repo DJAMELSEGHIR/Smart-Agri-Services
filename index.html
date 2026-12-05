@@ -816,6 +816,241 @@ ${p.life_cycle ? `<div class="meta">🔄 <b>دورة الحياة:</b> ${p.life_
   });
 </script>
 <!-- نهاية الجولة التعريفية الترحيبية -->
+<!-- بداية نظام تعدد اللغات (عربي / فرنسي / إنجليزي) لمنصة Smart Agri -->
+<style>
+  .sa-lang-switcher {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99990;
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 4px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #bbf7d0;
+  }
+  .sa-lang-btn {
+    border: none;
+    background: transparent;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sa-lang-btn.active {
+    background: #15803d;
+    color: #ffffff;
+  }
+  /* إخفاء شريط جوجل العلوي المزعج */
+  .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon { display: none !important; }
+  body { top: 0px !important; }
+  #google_translate_element { display: none !important; }
+</style>
+
+<div class="sa-lang-switcher" aria-label="Language Switcher">
+  <button class="sa-lang-btn active" id="btn-lang-ar" onclick="setSmartAgriLang('ar')">عربي</button>
+  <button class="sa-lang-btn" id="btn-lang-fr" onclick="setSmartAgriLang('fr')">FR</button>
+  <button class="sa-lang-btn" id="btn-lang-en" onclick="setSmartAgriLang('en')">EN</button>
+</div>
+<div id="google_translate_element"></div>
+
+<script>
+  const saTranslations = {
+    ar: {
+      dir: "rtl",
+      skip: "تخطي الشرح ✕",
+      prev: "→ السابق",
+      next: "التالي ←",
+      enter: "دخول المنصة 🚀",
+      steps: [
+        {
+          icon: "🌱",
+          title: "الصيدلة للخدمات الفلاحية الذكية والعيادة الزراعية",
+          sub: "Smart Agri-Services Pharmacy & Agricultural Clinic",
+          desc: "مرحباً بك في أول منصة رقمية متكاملة في سهل متيجة تزاوج بين بيع المستلزمات والأدوية الفلاحية ومفهوم العيادة الزراعية الحديثة؛ لنقل الفلاح من العشوائية والتخمين البصري إلى الفلاحة الدقيقة (Precision Agriculture) المبنية على العلم والنتيجة."
+        },
+        {
+          icon: "🔬",
+          title: "من العلاج المتأخر إلى الوقاية الاستباقية",
+          sub: "Proactive Agriculture & Smart Diagnosis",
+          desc: "ننطلق معك من التشخيص العلمي الدقيق وفحص عينات التربة والنباتات لرصد الآفات والأمراض قبل تفشيها، وتحديد الاحتياجات الغذائية والعلاجية بدقة لتجنب تلف المحصول وهدر المال."
+        },
+        {
+          icon: "📚",
+          title: "موسوعة المحاصيل والآفات لسهل متيجة",
+          sub: "قاعدة بيانات مرجعية للفلاحين والباحثين",
+          desc: "تصفح دليلاً شاملاً يضم عشرات المحاصيل (الخضر والفواكه)، التسميات العلمية والمحلية المتداولة في منطقة متيجة، ومئات الآفات الحشرية والأمراض الفطرية والأدغال مع دورة حياتها وطرق تمييزها."
+        },
+        {
+          icon: "🛒",
+          title: "المتجر الفلاحي الاستشاري الموجه",
+          sub: "Consultative Selling — نبيع الحل والنتيجة لا مجرد منتج",
+          desc: "تسوّق من مجموعة منتقاة من الأدوية الفلاحية، الأسمدة الذكية، البذور، ومستلزمات الري الحديث، مع توجيه علمي يضمن لك المنتج الأصلي والجرعة الأنسب وفترة الأمان لحماية جودة محصولك."
+        },
+        {
+          icon: "🩺",
+          title: "بإشراف فريق مختص في حماية النباتات والتسيير",
+          sub: "تحت إشراف مهندسة دولة في حماية النباتات ومختص في التنظيم والتسيير",
+          desc: "سواء كنت فلاحاً تبحث عن حماية مزرعتك، أو طالباً وباحثاً في العلوم الفلاحية، منصتنا تضع الخبرة الميدانية والعلمية بين يديك. اضغط الآن لبدء الاستكشاف!"
+        }
+      ]
+    },
+    fr: {
+      dir: "ltr",
+      skip: "Passer ✕",
+      prev: "← Précédent",
+      next: "Suivant →",
+      enter: "Entrer sur la plateforme 🚀",
+      steps: [
+        {
+          icon: "🌱",
+          title: "Smart Agri-Services Pharmacy & Clinique Agricole",
+          sub: "Pharmacie des Services Agricoles Intelligents — Mitidja",
+          desc: "Bienvenue sur la première plateforme numérique intégrée de la Mitidja alliant vente d'intrants phytosanitaires et clinique agricole moderne, pour passer de l'agriculture aléatoire à l'Agriculture de Précision fondée sur la science et le résultat."
+        },
+        {
+          icon: "🔬",
+          title: "Du traitement curatif à la prévention proactive",
+          sub: "Agriculture Proactive & Diagnostic Intelligent",
+          desc: "Nous partons du diagnostic scientifique et de l'analyse des sols et des plantes pour détecter les ravageurs et maladies avant leur propagation, et définir les besoins exacts afin d'éviter les pertes de récolte."
+        },
+        {
+          icon: "📚",
+          title: "Encyclopédie des Cultures et Ravageurs de la Mitidja",
+          sub: "Base de données de référence pour agriculteurs et chercheurs",
+          desc: "Explorez un guide complet regroupant des dizaines de cultures (fruits et légumes), les appellations scientifiques et locales, ainsi que des centaines de ravageurs, maladies fongiques et adventices."
+        },
+        {
+          icon: "🛒",
+          title: "Boutique Agricole & Conseil Orienté",
+          sub: "Vente Consultative — Nous vendons la solution et le résultat",
+          desc: "Commandez des produits phytosanitaires homologués, engrais intelligents, semences et matériel d'irrigation moderne, avec un accompagnement technique garantissant le bon dosage et le délai avant récolte (DAR)."
+        },
+        {
+          icon: "🩺",
+          title: "Encadré par une équipe spécialisée en protection des végétaux",
+          sub: "Ingénieur d'État en Phytopharmacie & Spécialiste en Gestion",
+          desc: "Que vous soyez agriculteur, étudiant ou chercheur en sciences agronomiques, notre plateforme met l'expertise scientifique et terrain à votre service. Cliquez pour commencer !"
+        }
+      ]
+    },
+    en: {
+      dir: "ltr",
+      skip: "Skip ✕",
+      prev: "← Previous",
+      next: "Next →",
+      enter: "Enter Platform 🚀",
+      steps: [
+        {
+          icon: "🌱",
+          title: "Smart Agri-Services Pharmacy & Agricultural Clinic",
+          sub: "Precision Agriculture & Plant Protection — Mitidja",
+          desc: "Welcome to Mitidja's first integrated digital platform combining agricultural inputs with a modern agricultural clinic—moving farming from guesswork to science-driven Precision Agriculture."
+        },
+        {
+          icon: "🔬",
+          title: "From Late Treatment to Proactive Prevention",
+          sub: "Proactive Agriculture & Smart Diagnosis",
+          desc: "We begin with accurate scientific diagnosis and soil/plant sample analysis to detect pests and diseases early, determining exact nutritional and treatment needs to protect your yield."
+        },
+        {
+          icon: "📚",
+          title: "Mitidja Crops & Pests Encyclopedia",
+          sub: "Reference Database for Farmers & Researchers",
+          desc: "Browse a comprehensive database of fruits and vegetables, scientific and local names, and hundreds of insect pests, fungal diseases, and weeds with their life cycles."
+        },
+        {
+          icon: "🛒",
+          title: "Consultative Agricultural Store",
+          sub: "Consultative Selling — Solutions & Results, Not Just Products",
+          desc: "Shop selected crop protection products, smart fertilizers, seeds, and modern irrigation equipment backed by expert guidance on proper dosage and pre-harvest intervals."
+        },
+        {
+          icon: "🩺",
+          title: "Supervised by Plant Protection & Management Experts",
+          sub: "State Engineer in Phytopharmacy & Organization Specialist",
+          desc: "Whether you are a farmer protecting your orchard or an agricultural researcher, our platform puts field and scientific expertise in your hands. Click below to explore!"
+        }
+      ]
+    }
+  };
+
+  let currentSaLang = localStorage.getItem("smart_agri_lang") || "ar";
+
+  function setSmartAgriLang(lang) {
+    currentSaLang = lang;
+    localStorage.setItem("smart_agri_lang", lang);
+
+    // تحديث أزرار اللغة
+    document.querySelectorAll(".sa-lang-btn").forEach(btn => btn.classList.remove("active"));
+    const activeBtn = document.getElementById("btn-lang-" + lang);
+    if (activeBtn) activeBtn.classList.add("active");
+
+    // تحديث اتجاه الصفحة والجولة الترحيبية
+    const t = saTranslations[lang];
+    document.documentElement.dir = t.dir;
+    document.documentElement.lang = lang;
+
+    const modal = document.getElementById("smart-agri-onboarding");
+    if (modal) modal.style.direction = t.dir;
+
+    const skipBtn = document.querySelector(".sa-skip-btn");
+    if (skipBtn) skipBtn.textContent = t.skip;
+
+    // تحديث نصوص الجولة الترحيبية
+    if (typeof saSteps !== "undefined") {
+      for (let i = 0; i < t.steps.length; i++) {
+        saSteps[i] = t.steps[i];
+      }
+      if (typeof renderSaStep === "function") renderSaStep();
+    }
+
+    // تفعيل ترجمة بقية محتوى الموقع تلقائياً عبر Google Translate
+    const gtCombo = document.querySelector(".goog-te-combo");
+    if (gtCombo) {
+      gtCombo.value = lang;
+      gtCombo.dispatchEvent(new Event("change"));
+    }
+  }
+
+  // تعديل بسيط لدالة عرض الأزرار لتدعم اللغة المختارة
+  const originalRenderSaStep = typeof renderSaStep === "function" ? renderSaStep : null;
+  if (originalRenderSaStep) {
+    renderSaStep = function() {
+      originalRenderSaStep();
+      const t = saTranslations[currentSaLang] || saTranslations.ar;
+      document.getElementById("sa-prev-btn").textContent = t.prev;
+      const nextBtn = document.getElementById("sa-next-btn");
+      nextBtn.textContent = (currentSaStep === saSteps.length - 1) ? t.enter : t.next;
+    };
+  }
+
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'ar',
+      includedLanguages: 'ar,fr,en',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setSmartAgriLang(currentSaLang);
+  });
+</script>
+<script>
+  const gtScript = document.createElement('script');
+  gtScript.src = '//translate.google.' + 'com/translate_a/element.js?cb=googleTranslateElementInit';
+
+
+  document.body.appendChild(gtScript);
+</script>
+
+<!-- نهاية نظام تعدد اللغات -->
   
 </body>
 </html>
