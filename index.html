@@ -6,34 +6,84 @@
   <title>الصيدلة الفلاحية والعيادة الذكية</title>
   <script>
     const s = document.createElement('script');
-    s.src = 'https://unpkg.com' + '/@supabase/supabase-js@2';
+    s.src = 'https://unpkg.com';
     s.onload = () => initApp();
     document.head.appendChild(s);
   </script>
   <style>
-    *{box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:90px}header{background:#15803d;color:#fff;padding:16px 15px 26px;text-align:center;position:relative}.admin-top-btn{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}header h1{margin:18px 0 6px;font-size:21px}.search-box{max-width:600px;margin:-18px auto 20px;padding:0 15px}.search-box input{width:100%;padding:13px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}.container{max-width:850px;margin:auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}.badge.bundle{background:#fef3c7;color:#92400e}.card h3{margin:5px 0 8px;font-size:18px}.meta{font-size:13px;color:#475569;margin:4px 0}.desc{font-size:13px;color:#64748b;margin:10px 0}.price{font-size:19px;font-weight:700;color:#15803d}.old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}.btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}.card-qty{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:6px 12px;margin-top:10px}.card-qty button{background:#16a34a;color:#fff;border:none;width:30px;height:30px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer}.cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}.open-btn{background:#22c55e;color:#052e16;padding:6px 14px;border-radius:8px;font-weight:700}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}.modal-content{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}.form-group{margin-top:10px}.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}.admin-panel{display:none;background:#fff;border:2px solid #0f172a;border-radius:16px;padding:16px;margin-bottom:20px}.tabs{display:flex;gap:8px;margin-bottom:15px}.tab-btn{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer;background:#e2e8f0}.tab-btn.active{background:#0f172a;color:#fff}.order-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px}.sm-btn{padding:6px 10px;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin:4px 2px 0}.bg-blue{background:#dbeafe;color:#1e40af}.bg-red{background:#fee2e2;color:#dc2626}.bg-amber{background:#fef3c7;color:#92400e}
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}
+    body{background:#f3f6f4;color:#1e293b;margin:0;padding-bottom:95px}
+    header{background:#15803d;color:#fff;padding:16px 15px 28px;text-align:center;position:relative}
+    .admin-top-btn{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+    header h1{margin:18px 0 6px;font-size:21px}
+    .main-nav{display:flex;gap:8px;max-width:600px;margin:-18px auto 15px;padding:0 15px;position:relative;z-index:10}
+    .nav-btn{flex:1;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;background:#fff;color:#15803d;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+    .nav-btn.active{background:#0f172a;color:#fff}
+    .search-box{max-width:600px;margin:0 auto 18px;padding:0 15px}
+    .search-box input{width:100%;padding:12px 18px;border-radius:30px;border:2px solid #16a34a;font-size:15px;outline:none}
+    .container{max-width:850px;margin:auto;padding:0 15px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px}
+    .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}
+    .badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:700;margin-bottom:8px}
+    .badge.bundle{background:#fef3c7;color:#92400e}
+    .badge.pest{background:#fee2e2;color:#991b1b}
+    .card h3{margin:5px 0 8px;font-size:18px}
+    .meta{font-size:13px;color:#475569;margin:4px 0;line-height:1.5}
+    .desc{font-size:13px;color:#64748b;margin:10px 0;line-height:1.5}
+    .private-box{background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
+    .private-title{font-weight:700;color:#b45309;margin-bottom:6px;display:block}
+    .price{font-size:19px;font-weight:700;color:#15803d}
+    .old-price{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-right:8px}
+    .btn{width:100%;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+    .card-qty{display:flex;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #16a34a;border-radius:8px;padding:6px 12px;margin-top:10px}
+    .card-qty button{background:#16a34a;color:#fff;border:none;width:30px;height:30px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer}
+    .cart-bar{position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#0f172a;color:#fff;padding:14px 20px;border-radius:14px;display:none;justify-content:space-between;align-items:center;z-index:100;cursor:pointer}
+    .open-btn{background:#22c55e;color:#052e16;padding:6px 14px;border-radius:8px;font-weight:700}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}
+    .modal-content{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}
+    .form-group{margin-top:10px}
+    .form-group label{font-size:13px;font-weight:700;color:#334155}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
+    .admin-panel{display:none;background:#fff;border:2px solid #0f172a;border-radius:16px;padding:16px;margin-bottom:20px}
+    .tabs{display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap}
+    .tab-btn{flex:1;min-width:90px;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;background:#e2e8f0}
+    .tab-btn.active{background:#0f172a;color:#fff}
+    .order-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px}
+    .sm-btn{padding:6px 10px;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin:4px 2px 0}
+    .bg-blue{background:#dbeafe;color:#1e40af}.bg-red{background:#fee2e2;color:#dc2626}.bg-amber{background:#fef3c7;color:#92400e}
   </style>
 </head>
 <body>
   <header>
     <button id="adminToggleBtn" class="admin-top-btn" onclick="handleAdminBtn()">🔐 دخول الإدارة</button>
     <h1>🌱 الصيدلة الفلاحية والعيادة الذكية</h1>
-    <p style="margin:0;font-size:13px;opacity:.9">متجر المنتجات الزراعية • تشخيص الآفات • التوعية</p>
+    <p style="margin:0;font-size:13px;opacity:.9">متجر المنتجات الزراعية • تشخيص الآفات والأمراض • التوعية</p>
   </header>
 
-  <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 ابحث باسم المنتج، المادة الفعالة، أو العلامة..." oninput="filterProducts()" /></div>
+  <div class="main-nav">
+    <button id="navStore" class="nav-btn active" onclick="switchSection('store')">🛒 المتجر الفلاحي</button>
+    <button id="navClinic" class="nav-btn" onclick="switchSection('clinic')">🔬 العيادة الذكية</button>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 ابحث باسم المنتج، المادة الفعالة، أو العلامة..." oninput="handleSearch()" />
+  </div>
 
   <div class="container">
     <div id="adminPanel" class="admin-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h3 style="margin:0">⚙️ لوحة تحكم الإدارة</h3>
+        <h3 style="margin:0">⚙️ لوحة تحكم الإدارة والخبراء</h3>
         <button class="sm-btn bg-red" onclick="logoutAdmin()">تسجيل خروج</button>
       </div>
       <div class="tabs">
-        <button id="tOrders" class="tab-btn active" onclick="switchTab('orders')">📦 الطلبات الواردة</button>
-        <button id="tProducts" class="tab-btn" onclick="switchTab('products')">➕ إضافة منتج / باقة</button>
+        <button id="tOrders" class="tab-btn active" onclick="switchTab('orders')">📦 الطلبات</button>
+        <button id="tProducts" class="tab-btn" onclick="switchTab('products')">➕ منتج / باقة</button>
+        <button id="tCrops" class="tab-btn" onclick="switchTab('crops')">🌾 إضافة محصول</button>
+        <button id="tPests" class="tab-btn" onclick="switchTab('pests')">🐛 إضافة آفة/مرض</button>
       </div>
+
       <div id="ordersTab"></div>
+
       <div id="addProductTab" style="display:none">
         <div class="form-group"><label>اسم المنتج أو الباقة *</label><input type="text" id="pName" placeholder="مثال: مبيد فطري أو باقة الأشجار" /></div>
         <div class="form-group"><label>النوع</label><select id="pBundle"><option value="false">منتج مفرد</option><option value="true">🎁 باقة متنوعة / عرض خاص</option></select></div>
@@ -41,13 +91,55 @@
         <div class="form-group"><label>المادة الفعالة</label><input type="text" id="pIng" placeholder="المادة الفعالة (اختياري)" /></div>
         <div class="form-group"><label>العلامة التجارية</label><input type="text" id="pBrand" placeholder="العلامة التجارية (اختياري)" /></div>
         <div class="form-group"><label>السعر الأصلي (دج) *</label><input type="number" id="pPrice" placeholder="2500" /></div>
-        <div class="form-group"><label>سعر التخفيض (اتركه فارغاً إذا لا يوجد تخفيض)</label><input type="number" id="pDisc" placeholder="2000" /></div>
-        <div class="form-group"><label>الوصف ومحتوى الباقة</label><textarea id="pDesc" rows="2" placeholder="تفاصيل المنتج أو مكونات الباقة..."></textarea></div>
+        <div class="form-group"><label>سعر التخفيض (اختياري)</label><input type="number" id="pDisc" placeholder="2000" /></div>
+        <div class="form-group"><label>الوصف ومحتوى الباقة</label><textarea id="pDesc" rows="2"></textarea></div>
         <button class="btn" onclick="addNewProduct()">حفظ ونشر في المتجر ✅</button>
+      </div>
+      <div id="addCropTab" style="display:none">
+        <div class="form-group"><label>الفئة *</label><input type="text" id="cCat" placeholder="مثال: أشجار مثمرة، خضروات، بقوليات" /></div>
+        <div class="form-group"><label>اسم المحصول *</label><input type="text" id="cName" placeholder="مثال: الطماطم، البطاطا، التفاح" /></div>
+        <div class="form-group"><label>الاسم العلمي</label><input type="text" id="cSci" placeholder="Solanum lycopersicum" /></div>
+        <div class="form-group"><label>التسمية المحلية</label><input type="text" id="cLocal" placeholder="التسمية المحلية في المنطقة" /></div>
+        <div class="form-group"><label>المنطقة</label><input type="text" id="cReg" placeholder="مثال: سهل متيجة" /></div>
+        <div class="form-group"><label>معلومات عامة</label><textarea id="cInfo" rows="2"></textarea></div>
+        <button class="btn" onclick="addNewCrop()">حفظ المحصول 🌾</button>
+      </div>
+
+      <div id="addPestTab" style="display:none">
+        <div class="form-group"><label>المحصول التابع له *</label><select id="pestCropSelect"></select></div>
+        <div class="form-group"><label>نوع الآفة *</label><select id="pestType"><option value="مرض فطري">مرض فطري</option><option value="مرض بكتيري">مرض بكتيري</option><option value="مرض فيروسي">مرض فيروسي</option><option value="آفة حشرية">آفة حشرية</option><option value="أكاروس / حلم">أكاروس / حلم</option><option value="نيماتودا">نيماتودا</option><option value="أعشاب ضارة">أعشاب ضارة</option></select></div>
+        <div class="form-group"><label>اسم المرض أو الآفة *</label><input type="text" id="pestName" /></div>
+        <div class="form-group"><label>الاسم العلمي</label><input type="text" id="pestSci" /></div>
+        <div class="form-group"><label>التسمية المحلية</label><input type="text" id="pestLocal" /></div>
+        <div class="form-group"><label>المنطقة</label><input type="text" id="pestReg" placeholder="مثال: سهل متيجة" /></div>
+        <hr style="margin:15px 0;border:1px dashed #f59e0b" />
+        <b style="color:#b45309;font-size:13px">🔒 البيانات التقنية الخاصة (تظهر للمدير فقط):</b>
+        <div class="form-group"><label>الأسباب والظروف الملائمة</label><textarea id="privCauses" rows="2"></textarea></div>
+        <div class="form-group"><label>الأعراض</label><textarea id="privSymp" rows="2"></textarea></div>
+        <div class="form-group"><label>وقت الإصابة</label><input type="text" id="privInfTime" /></div>
+        <div class="form-group"><label>وقت الفحص</label><input type="text" id="privInspTime" /></div>
+        <div class="form-group"><label>طرق الفحص</label><textarea id="privInspMeth" rows="2"></textarea></div>
+        <div class="form-group"><label>طرق أخذ العينات</label><textarea id="privSampMeth" rows="2"></textarea></div>
+        <div class="form-group"><label>إرشادات حفظ العينة</label><textarea id="privSampPres" rows="2"></textarea></div>
+        <div class="form-group"><label>الحد الاقتصادي الحرج</label><input type="text" id="privThresh" /></div>
+        <div class="form-group"><label>التأثير على النبات</label><textarea id="privImpact" rows="2"></textarea></div>
+        <div class="form-group"><label>طرق المكافحة والعلاج</label><textarea id="privControl" rows="3"></textarea></div>
+        <button class="btn" onclick="addNewPest()">حفظ الآفة والبيانات التقنية ✅</button>
       </div>
     </div>
 
-    <div id="productsGrid" class="grid"><div style="text-align:center;padding:30px">جاري تحميل المنتجات...</div></div>
+    <div id="storeSection">
+      <div id="productsGrid" class="grid"><div style="text-align:center;padding:30px">جاري تحميل المنتجات...</div></div>
+    </div>
+
+    <div id="clinicSection" style="display:none">
+      <div style="margin-bottom:14px">
+        <select id="cropFilterSelect" onchange="renderClinic()" style="width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;font-weight:700">
+          <option value="all">🌾 عرض كل المحاصيل والآفات</option>
+        </select>
+      </div>
+      <div id="clinicGrid" class="grid"></div>
+    </div>
   </div>
 
   <div id="cartBar" class="cart-bar" onclick="openCart()"><span id="cartSummary">🛒 السلة (0)</span><span class="open-btn">إتمام الطلب ←</span></div>
@@ -70,48 +162,145 @@
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
-        <h3 style="margin:0">🔐 دخول الإدارة</h3><button style="background:none;border:none;font-size:20px" onclick="document.getElementById('loginModal').style.display='none'">✕</button>
+        <h3 style="margin:0">🔐 دخول الإدارة والخبراء</h3><button style="background:none;border:none;font-size:20px" onclick="document.getElementById('loginModal').style.display='none'">✕</button>
       </div>
-      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="adminEmail" placeholder="أدخل بريد الإدارة" /></div>
-      <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPass" placeholder="••••••••" /></div>
+      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="adminEmail" /></div>
+      <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPass" /></div>
       <button id="loginSubmitBtn" class="btn" onclick="loginAdmin()">تسجيل الدخول</button>
     </div>
   </div>
   <script>
-    const SUPABASE_URL = 'https://' + 'awhyzbgyqymjrjfmnmcw.supabase.co';
+    const SUPABASE_URL = 'https://awhyzbgyqymjrjfmnmcw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9uBgLI_ezpM90eLyPdNKJQ_LFmtydBk';
-    let db, allProducts = new Array(), cart = new Array(), isAdmin = false;
+    let db, allProducts = [], allCrops = [], allPests = [], cart = [], isAdmin = false, currentSection = 'store';
 
     async function initApp() {
-      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data: { session } } = await db.auth.getSession();
       if (session) enableAdminUI();
-      await loadProducts();
+      await loadAllData();
     }
 
-    async function loadProducts() {
-      const { data, error } = await db.from('products').select('*').order('id', { ascending: true });
-      if (error) { document.getElementById('productsGrid').innerHTML = 'خطأ: ' + error.message; return; }
-      allProducts = data || new Array(); filterProducts();
+    async function loadAllData() {
+      const [prodRes, cropRes, pubRes] = await Promise.all([
+        db.from('products').select('*').order('id', { ascending: false }),
+        db.from('crops').select('*').order('name'),
+        db.from('pests_public').select('*').order('id', { ascending: false })
+      ]);
+      allProducts = prodRes.data || [];
+      allCrops = cropRes.data || [];
+      let publicPests = pubRes.data || [];
+
+      if (isAdmin) {
+        const { data: privData } = await db.from('pests_private').select('*');
+        const privMap = new Map((privData || []).map(x => [x.pest_id, x]));
+        allPests = publicPests.map(p => ({ ...p, private: privMap.get(p.id) || null }));
+      } else {
+        allPests = publicPests;
+      }
+
+      populateCropDropdowns();
+      renderProducts(allProducts);
+      renderClinic();
+    }
+
+    function populateCropDropdowns() {
+      const filterSel = document.getElementById('cropFilterSelect');
+      const addSel = document.getElementById('pestCropSelect');
+      const opts = allCrops.map(c => `<option value="${c.id}">${c.name} (${c.category})</option>`).join('');
+      filterSel.innerHTML = `<option value="all">🌾 عرض كل المحاصيل والآفات</option>` + opts;
+      if (addSel) addSel.innerHTML = opts || `<option value="">أضف محصولاً أولاً</option>`;
+    }
+
+    function switchSection(sec) {
+      currentSection = sec;
+      document.getElementById('storeSection').style.display = sec === 'store' ? 'block' : 'none';
+      document.getElementById('clinicSection').style.display = sec === 'clinic' ? 'block' : 'none';
+      document.getElementById('navStore').className = 'nav-btn ' + (sec === 'store' ? 'active' : '');
+      document.getElementById('navClinic').className = 'nav-btn ' + (sec === 'clinic' ? 'active' : '');
+      document.getElementById('searchInput').placeholder = sec === 'store'
+        ? '🔍 ابحث باسم المنتج، المادة الفعالة، أو العلامة...'
+        : '🔍 ابحث عن محصول، مرض، آفة، أو اسم علمي...';
+      handleSearch();
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (currentSection === 'store') {
+        renderProducts(allProducts.filter(p =>
+          (p.name && p.name.toLowerCase().includes(q)) ||
+          (p.active_ingredient && p.active_ingredient.toLowerCase().includes(q)) ||
+          (p.brand && p.brand.toLowerCase().includes(q))
+        ));
+      } else {
+        renderClinic(q);
+      }
     }
 
     function renderProducts(list) {
       const grid = document.getElementById('productsGrid');
-      if (!list.length) { grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد منتجات.</div>'; return; }
+      if (!list.length) { grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد منتجات مطابقة.</div>'; return; }
       grid.innerHTML = list.map(p => {
         const inCart = cart.find(x => x.id === p.id);
         const actionHTML = inCart
-          ? `<div class="card-qty"><button onclick="changeQty(${p.id},-1)">-</button><b>الكمية: ${inCart.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div>`
+          ? `<div class="card-qty"><button onclick="changeQty(${p.id},-1)">-</button><b>${inCart.qty} في السلة</b><button onclick="changeQty(${p.id},1)">+</button></div>`
           : `<button class="btn" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button>`;
-
         const adminCtrls = isAdmin ? `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1"><button class="sm-btn bg-amber" onclick="setDiscount(${p.id},${p.price})">🏷️ تخفيض</button>${p.discount_price?`<button class="sm-btn bg-red" onclick="removeDiscount(${p.id})">إلغاء التخفيض</button>`:''}<button class="sm-btn bg-blue" onclick="editPrice(${p.id},${p.price})">✏️ السعر</button><button class="sm-btn bg-red" onclick="deleteProduct(${p.id})">حذف 🗑️</button></div>` : '';
         return `<div class="card"><span class="badge ${p.is_bundle?'bundle':''}">${p.is_bundle?'🎁 باقة وعرض':p.category}</span><h3>${p.name}</h3><div class="meta">🧪 <b>المادة الفعالة:</b> ${p.active_ingredient||'غير محدد'}</div><div class="meta">🏷️ <b>العلامة:</b> ${p.brand||'غير محدد'}</div><p class="desc">${p.description||''}</p><div>${p.discount_price?`<span class="price">${p.discount_price} دج</span><span class="old-price">${p.price} دج</span>`:`<span class="price">${p.price} دج</span>`}</div>${actionHTML}${adminCtrls}</div>`;
       }).join('');
     }
+    function renderClinic(q = '') {
+      const grid = document.getElementById('clinicGrid');
+      const selectedCrop = document.getElementById('cropFilterSelect').value;
+      const query = q || document.getElementById('searchInput').value.toLowerCase().trim();
 
-    function filterProducts() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      renderProducts(allProducts.filter(p => (p.name&&p.name.toLowerCase().includes(q))||(p.active_ingredient&&p.active_ingredient.toLowerCase().includes(q))||(p.brand&&p.brand.toLowerCase().includes(q))));
+      let filtered = allPests.filter(p => {
+        const crop = allCrops.find(c => c.id === p.crop_id);
+        const matchCrop = selectedCrop === 'all' || String(p.crop_id) === selectedCrop;
+        const matchText = !query ||
+          (p.name && p.name.toLowerCase().includes(query)) ||
+          (p.scientific_name && p.scientific_name.toLowerCase().includes(query)) ||
+          (p.local_name && p.local_name.toLowerCase().includes(query)) ||
+          (crop && crop.name.toLowerCase().includes(query));
+        return matchCrop && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="text-align:center;padding:30px">لا توجد أمراض أو آفات مسجلة مطابقة للبحث.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const crop = allCrops.find(c => c.id === p.crop_id);
+        const priv = p.private;
+        const privateHTML = (isAdmin && priv) ? `
+          <div class="private-box">
+            <span class="private-title">🔒 البيانات التقنية والسرية (للمهندس الفلاحي):</span>
+            ${priv.causes_conditions ? `<div><b>🌡️ الأسباب والظروف:</b> ${priv.causes_conditions}</div>` : ''}
+            ${priv.symptoms ? `<div><b>🔍 الأعراض:</b> ${priv.symptoms}</div>` : ''}
+            ${priv.infection_time ? `<div><b>📅 وقت الإصابة:</b> ${priv.infection_time}</div>` : ''}
+            ${priv.inspection_time ? `<div><b>⏱️ وقت الفحص:</b> ${priv.inspection_time}</div>` : ''}
+            ${priv.inspection_methods ? `<div><b>👁️ طرق الفحص:</b> ${priv.inspection_methods}</div>` : ''}
+            ${priv.sampling_methods ? `<div><b>🧪 أخذ العينات:</b> ${priv.sampling_methods}</div>` : ''}
+            ${priv.sample_preservation ? `<div><b>🧊 حفظ العينة:</b> ${priv.sample_preservation}</div>` : ''}
+            ${priv.economic_threshold ? `<div><b>⚠️ الحد الاقتصادي الحرج:</b> ${priv.economic_threshold}</div>` : ''}
+            ${priv.plant_impact ? `<div><b>🥀 التأثير على النبات:</b> ${priv.plant_impact}</div>` : ''}
+            ${priv.control_methods ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d97706"><b>💊 طرق المكافحة:</b> ${priv.control_methods}</div>` : ''}
+          </div>` : '';
+
+        const adminDel = isAdmin ? `<div style="margin-top:8px"><button class="sm-btn bg-red" onclick="deletePest(${p.id})">حذف الآفة 🗑️</button></div>` : '';
+
+        return `<div class="card">
+          <span class="badge pest">${p.pest_type || 'آفة / مرض'}</span>
+          <h3>${p.name}</h3>
+          <div class="meta">🌾 <b>المحصول:</b> ${crop ? crop.name : 'غير محدد'}</div>
+          <div class="meta">🧬 <b>الاسم العلمي:</b> <i>${p.scientific_name || 'غير محدد'}</i></div>
+          <div class="meta">🗣️ <b>التسمية المحلية:</b> ${p.local_name || 'غير محدد'}</div>
+          <div class="meta">📍 <b>المنطقة:</b> ${p.region || 'غير محدد'}</div>
+          ${privateHTML}
+          ${adminDel}
+        </div>`;
+      }).join('');
     }
 
     function addToCart(id) {
@@ -123,7 +312,7 @@
 
     function changeQty(id, d) {
       const idx = cart.findIndex(x => x.id === id); if (idx === -1) return;
-      cart.at(idx).qty += d; if (cart.at(idx).qty <= 0) cart.splice(idx, 1);
+      cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartUI(); if (!cart.length) closeCart();
     }
 
@@ -135,8 +324,9 @@
       document.getElementById('cartSummary').innerText = `🛒 السلة (${qty}) - ${tot} دج`;
       document.getElementById('modalTotal').innerText = `${tot} دج`;
       document.getElementById('cartItemsList').innerHTML = cart.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e2e8f0"><div><b>${x.name}</b><br><small>${x.price} دج × ${x.qty}</small></div><div><button onclick="changeQty(${x.id},-1)">-</button> <b style="margin:0 6px">${x.qty}</b> <button onclick="changeQty(${x.id},1)">+</button> <button class="sm-btn bg-red" onclick="removeItem(${x.id})">حذف</button></div></div>`).join('');
-      filterProducts();
+      handleSearch();
     }
+
     function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
     function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
 
@@ -145,51 +335,66 @@
       if (!name || !phone || !wilaya) { alert('يرجى ملء جميع الحقول.'); return; }
       const btn = document.getElementById('submitOrderBtn'); btn.disabled = true; btn.innerText = 'جاري الإرسال...';
       const tot = cart.reduce((s, x) => s + (x.price * x.qty), 0);
-      const { error } = await db.from('orders').insert(new Array({ customer_name: name, phone: phone, wilaya: wilaya, items: cart, total_price: tot }));
+      const { error } = await db.from('orders').insert([{ customer_name: name, phone: phone, wilaya: wilaya, items: cart, total_price: tot }]);
       btn.disabled = false; btn.innerText = 'تأكيد وإرسال الطلب ✅';
-      if (error) alert('خطأ: ' + error.message); else { alert('✅ تم إرسال طلبك بنجاح!'); cart = new Array(); updateCartUI(); closeCart(); if(isAdmin) loadOrders(); }
+      if (error) alert('خطأ: ' + error.message); else { alert('✅ تم إرسال طلبك بنجاح!'); cart = []; updateCartUI(); closeCart(); if(isAdmin) loadOrders(); }
     }
-
     function handleAdminBtn() {
-      if (isAdmin) { const p = document.getElementById('adminPanel'); p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
-      else { document.getElementById('loginModal').style.display = 'flex'; }
+      if (isAdmin) {
+        const p = document.getElementById('adminPanel');
+        p.style.display = p.style.display === 'none' ? 'block' : 'none';
+      } else {
+        document.getElementById('loginModal').style.display = 'flex';
+      }
     }
 
     async function loginAdmin() {
-      const email = document.getElementById('adminEmail').value.trim(), password = document.getElementById('adminPass').value;
-      const btn = document.getElementById('loginSubmitBtn'); btn.disabled = true; btn.innerText = 'جاري الدخول...';
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPass').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true; btn.innerText = 'جاري الدخول...';
       const { error } = await db.auth.signInWithPassword({ email, password });
       btn.disabled = false; btn.innerText = 'تسجيل الدخول';
-      if (error) { alert('بيانات الدخول غير صحيحة: ' + error.message); }
-      else { document.getElementById('loginModal').style.display = 'none'; enableAdminUI(); }
+      if (error) {
+        alert('بيانات الدخول غير صحيحة: ' + error.message);
+      } else {
+        document.getElementById('loginModal').style.display = 'none';
+        enableAdminUI();
+        await loadAllData();
+      }
     }
 
     function enableAdminUI() {
       isAdmin = true;
       document.getElementById('adminToggleBtn').innerText = '⚙️ لوحة الإدارة';
       document.getElementById('adminPanel').style.display = 'block';
-      loadOrders(); filterProducts();
+      loadOrders();
     }
 
     async function logoutAdmin() {
-      await db.auth.signOut(); isAdmin = false;
+      await db.auth.signOut();
+      isAdmin = false;
       document.getElementById('adminToggleBtn').innerText = '🔐 دخول الإدارة';
       document.getElementById('adminPanel').style.display = 'none';
-      filterProducts();
+      await loadAllData();
     }
 
     function switchTab(t) {
       document.getElementById('ordersTab').style.display = t === 'orders' ? 'block' : 'none';
       document.getElementById('addProductTab').style.display = t === 'products' ? 'block' : 'none';
+      document.getElementById('addCropTab').style.display = t === 'crops' ? 'block' : 'none';
+      document.getElementById('addPestTab').style.display = t === 'pests' ? 'block' : 'none';
       document.getElementById('tOrders').className = 'tab-btn ' + (t === 'orders' ? 'active' : '');
       document.getElementById('tProducts').className = 'tab-btn ' + (t === 'products' ? 'active' : '');
+      document.getElementById('tCrops').className = 'tab-btn ' + (t === 'crops' ? 'active' : '');
+      document.getElementById('tPests').className = 'tab-btn ' + (t === 'pests' ? 'active' : '');
     }
 
     async function loadOrders() {
       const { data } = await db.from('orders').select('*').order('id', { ascending: false });
       const box = document.getElementById('ordersTab');
       if (!data || !data.length) { box.innerHTML = 'لا توجد طلبات واردة حالياً.'; return; }
-      box.innerHTML = data.map(o => `<div class="order-card"><div style="display:flex;justify-content:space-between"><b>👤 ${o.customer_name}</b><span style="background:#dcfce7;padding:2px 8px;border-radius:10px;font-weight:700">${o.status}</span></div><div>📞 <a href="tel:${o.phone}">${o.phone}</a> | 📍 ${o.wilaya}</div><div style="margin:6px 0;color:#334155">🛒 ${(o.items||new Array()).map(i=>`${i.name} (×${i.qty})`).join('، ')}</div><div><b>💰 الإجمالي: ${o.total_price} دج</b></div><div><button class="sm-btn bg-blue" onclick="updateOrderStatus(${o.id},'مؤكد ✅')">تأكيد</button><button class="sm-btn bg-amber" onclick="updateOrderStatus(${o.id},'تم التوصيل 🚚')">تم التوصيل</button><button class="sm-btn bg-red" onclick="deleteOrder(${o.id})">حذف</button></div></div>`).join('');
+      box.innerHTML = data.map(o => `<div class="order-card"><div style="display:flex;justify-content:space-between"><b>👤 ${o.customer_name}</b><span style="background:#dcfce7;padding:2px 8px;border-radius:10px;font-weight:700">${o.status || 'جديد'}</span></div><div>📞 <a href="tel:${o.phone}">${o.phone}</a> | 📍 ${o.wilaya}</div><div style="margin:6px 0;color:#334155">🛒 ${(o.items||[]).map(i=>`${i.name} (×${i.qty})`).join('، ')}</div><div><b>💰 الإجمالي: ${o.total_price} دج</b></div><div><button class="sm-btn bg-blue" onclick="updateOrderStatus(${o.id},'مؤكد ✅')">تأكيد</button><button class="sm-btn bg-amber" onclick="updateOrderStatus(${o.id},'تم التوصيل 🚚')">تم التوصيل</button><button class="sm-btn bg-red" onclick="deleteOrder(${o.id})">حذف</button></div></div>`).join('');
     }
 
     async function updateOrderStatus(id, status) { await db.from('orders').update({ status }).eq('id', id); loadOrders(); }
@@ -199,28 +404,98 @@
       const name = document.getElementById('pName').value.trim(), category = document.getElementById('pCat').value.trim(), price = Number(document.getElementById('pPrice').value);
       if (!name || !category || !price) { alert('يرجى إدخال الاسم، التصنيف، والسعر.'); return; }
       const discVal = document.getElementById('pDisc').value;
-      const { error } = await db.from('products').insert(new Array({
+      const { error } = await db.from('products').insert([{
         name, category, price,
         discount_price: discVal ? Number(discVal) : null,
         is_bundle: document.getElementById('pBundle').value === 'true',
         active_ingredient: document.getElementById('pIng').value.trim() || null,
         brand: document.getElementById('pBrand').value.trim() || null,
         description: document.getElementById('pDesc').value.trim() || null
-      }));
+      }]);
       if (error) alert('خطأ: ' + error.message);
-      else { alert('✅ تمت الإضافة بنجاح!'); document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pDisc').value=''; document.getElementById('pDesc').value=''; loadProducts(); }
+      else {
+        alert('✅ تمت إضافة المنتج بنجاح!');
+        ['pName','pCat','pIng','pBrand','pPrice','pDisc','pDesc'].forEach(id => document.getElementById(id).value = '');
+        await loadAllData();
+      }
     }
 
-    async function setDiscount(id, oldP) {
-      const d = prompt(`السعر الأصلي هو ${oldP} دج.\nأدخل سعر التخفيض الجديد (دج):`);
-      if (d && Number(d) > 0) { await db.from('products').update({ discount_price: Number(d) }).eq('id', id); loadProducts(); }
+    async function setDiscount(id, oldPrice) {
+      const val = prompt(`السعر الحالي هو ${oldPrice} دج. أدخل سعر التخفيض الجديد:`);
+      if (val && !isNaN(val)) { await db.from('products').update({ discount_price: Number(val) }).eq('id', id); await loadAllData(); }
     }
-    async function removeDiscount(id) { await db.from('products').update({ discount_price: null }).eq('id', id); loadProducts(); }
-    async function editPrice(id, oldP) {
-      const p = prompt('أدخل السعر الجديد (دج):', oldP);
-      if (p && Number(p) > 0) { await db.from('products').update({ price: Number(p) }).eq('id', id); loadProducts(); }
+    async function removeDiscount(id) { await db.from('products').update({ discount_price: null }).eq('id', id); await loadAllData(); }
+    async function editPrice(id, oldPrice) {
+      const val = prompt(`أدخل السعر الأصلي الجديد (الحالي ${oldPrice} دج):`, oldPrice);
+      if (val && !isNaN(val)) { await db.from('products').update({ price: Number(val) }).eq('id', id); await loadAllData(); }
     }
-    async function deleteProduct(id) { if(confirm('هل أنت متأكد من حذف هذا المنتج؟')) { await db.from('products').delete().eq('id', id); loadProducts(); } }
+    async function deleteProduct(id) { if(confirm('حذف هذا المنتج نهائياً؟')) { await db.from('products').delete().eq('id', id); await loadAllData(); } }
+
+    async function addNewCrop() {
+      const category = document.getElementById('cCat').value.trim();
+      const name = document.getElementById('cName').value.trim();
+      if (!category || !name) { alert('يرجى إدخال الفئة واسم المحصول.'); return; }
+      const { error } = await db.from('crops').insert([{
+        category, name,
+        scientific_name: document.getElementById('cSci').value.trim() || null,
+        local_name: document.getElementById('cLocal').value.trim() || null,
+        region: document.getElementById('cReg').value.trim() || null,
+        general_info: document.getElementById('cInfo').value.trim() || null
+      }]);
+      if (error) alert('خطأ: ' + error.message);
+      else {
+        alert('✅ تم حفظ المحصول بنجاح!');
+        ['cCat','cName','cSci','cLocal','cReg','cInfo'].forEach(id => document.getElementById(id).value = '');
+        await loadAllData();
+      }
+    }
+
+    async function addNewPest() {
+      const crop_id = document.getElementById('pestCropSelect').value;
+      const pest_type = document.getElementById('pestType').value;
+      const name = document.getElementById('pestName').value.trim();
+      if (!crop_id || !name) { alert('يرجى اختيار المحصول وإدخال اسم المرض أو الآفة.'); return; }
+
+      const { data: pubData, error: pubErr } = await db.from('pests_public').insert([{
+        crop_id: Number(crop_id),
+        pest_type,
+        name,
+        scientific_name: document.getElementById('pestSci').value.trim() || null,
+        local_name: document.getElementById('pestLocal').value.trim() || null,
+        region: document.getElementById('pestReg').value.trim() || null
+      }]).select().single();
+
+      if (pubErr) { alert('خطأ في حفظ البيانات العامة: ' + pubErr.message); return; }
+
+      const { error: privErr } = await db.from('pests_private').insert([{
+        pest_id: pubData.id,
+        causes_conditions: document.getElementById('privCauses').value.trim() || null,
+        symptoms: document.getElementById('privSymp').value.trim() || null,
+        infection_time: document.getElementById('privInfTime').value.trim() || null,
+        inspection_time: document.getElementById('privInspTime').value.trim() || null,
+        inspection_methods: document.getElementById('privInspMeth').value.trim() || null,
+        sampling_methods: document.getElementById('privSampMeth').value.trim() || null,
+        sample_preservation: document.getElementById('privSampPres').value.trim() || null,
+        economic_threshold: document.getElementById('privThresh').value.trim() || null,
+        plant_impact: document.getElementById('privImpact').value.trim() || null,
+        control_methods: document.getElementById('privControl').value.trim() || null
+      }]);
+
+      if (privErr) alert('تم حفظ البيانات العامة ولكن حدث خطأ في البيانات السرية: ' + privErr.message);
+      else {
+        alert('✅ تم حفظ الآفة وبياناتها العامة والتقنية بنجاح!');
+        ['pestName','pestSci','pestLocal','pestReg','privCauses','privSymp','privInfTime','privInspTime','privInspMeth','privSampMeth','privSampPres','privThresh','privImpact','privControl'].forEach(id => document.getElementById(id).value = '');
+        await loadAllData();
+      }
+    }
+
+    async function deletePest(id) {
+      if (confirm('حذف هذه الآفة نهائياً؟')) {
+        await db.from('pests_private').delete().eq('pest_id', id);
+        await db.from('pests_public').delete().eq('id', id);
+        await loadAllData();
+      }
+    }
   </script>
 </body>
 </html>
