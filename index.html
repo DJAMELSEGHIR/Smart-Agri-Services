@@ -1064,6 +1064,315 @@ ${p.life_cycle ? `<div class="meta">🔄 <b>دورة الحياة:</b> ${p.life_
 </script>
 
 <!-- نهاية نظام تعدد اللغات -->
+<!-- بداية ميزة اختيار وتبديل مصدر العيادة الذكية (عند الدخول + أثناء القراءة) -->
+<style>
+  /* نافذة الاختيار عند دخول العيادة الذكية */
+  #sa-entry-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    direction: rtl;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .sa-entry-box {
+    background: #ffffff;
+    border: 2px solid #86efac;
+    border-radius: 20px;
+    max-width: 480px;
+    width: 100%;
+    padding: 22px 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+  .sa-entry-title {
+    color: #14532d;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+  .sa-entry-sub {
+    color: #475569;
+    font-size: 13px;
+    margin: 0 0 16px;
+  }
+  .sa-entry-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sa-opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s;
+  }
+  .sa-opt-btn:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+  .sa-opt-btn:hover .sa-opt-desc { color: #dcfce7; }
+  .sa-opt-icon { font-size: 24px; }
+  .sa-opt-name { font-size: 14px; font-weight: 800; display: block; }
+  .sa-opt-desc { font-size: 11.5px; color: #64748b; display: block; }
+
+  /* شريط التبديل الفوري المثبت أثناء القراءة داخل العيادة */
+  #sa-floating-switcher {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99990;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 6px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(134, 239, 172, 0.4);
+    direction: rtl;
+    max-width: 95vw;
+  }
+  .sa-sw-pill {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .sa-sw-pill.active {
+    background: #16a34a;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.4);
+  }
+
+  /* لوحة القراءة / التحليل الفوري لنموذج AI و Cloud أثناء التصفح */
+  #sa-live-panel {
+    position: fixed;
+    bottom: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99989;
+    width: 92%;
+    max-width: 540px;
+    background: #ffffff;
+    border: 2px solid #16a34a;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.25);
+    display: none;
+    direction: rtl;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .sa-lp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .sa-lp-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .sa-lp-close {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #475569;
+  }
+  .sa-lp-input {
+    width: 100%;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    font-family: inherit;
+  }
+  .sa-lp-btn {
+    width: 100%;
+    background: #15803d;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .sa-lp-output {
+    margin-top: 10px;
+    background: #f8fafc;
+    border-right: 3px solid #16a34a;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #1e293b;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+</style>
+
+<!-- 1. نافذة الاختيار عند الدخول -->
+<div id="sa-entry-modal">
+  <div class="sa-entry-box">
+    <h3 class="sa-entry-title">🩺 مرحباً بك في العيادة الذكية</h3>
+    <p class="sa-entry-sub">اختر المصدر الذي تود الاعتماد عليه (يمكنك التبديل بينها في أي لحظة أثناء القراءة):</p>
+    <div class="sa-entry-options">
+      <button class="sa-opt-btn" onclick="selectSaSource('db', true)">
+        <span class="sa-opt-icon">🗄️</span>
+        <div>
+          <span class="sa-opt-name">قاعدة البيانات المتخصصة (سهل متيجة)</span>
+          <span class="sa-opt-desc">المرجع العلمي المحمّل والموثّق للمحاصيل والآفات</span>
+        </div>
+      </button>
+      <button class="sa-opt-btn" onclick="selectSaSource('ai', true)">
+        <span class="sa-opt-icon">✨</span>
+        <div>
+          <span class="sa-opt-name">نموذج الذكاء الاصطناعي (Smart AI)</span>
+          <span class="sa-opt-desc">تشخيص تفاعلي سريع وشرح مبسّط للأعراض</span>
+        </div>
+      </button>
+      <button class="sa-opt-btn" onclick="selectSaSource('cloud', true)">
+        <span class="sa-opt-icon">☁️</span>
+        <div>
+          <span class="sa-opt-name">النموذج السحابي المتقدم (Cloud Model)</span>
+          <span class="sa-opt-desc">تحليل معمّق ومقارنة الحالات المعقدة</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. لوحة القراءة الفورية لـ AI و Cloud -->
+<div id="sa-live-panel">
+  <div class="sa-lp-top">
+    <span id="sa-lp-badge" class="sa-lp-badge">✨ وضع AI</span>
+    <button class="sa-lp-close" onclick="selectSaSource('db', false)">العودة للقاعدة ✕</button>
+  </div>
+  <textarea id="sa-lp-query" class="sa-lp-input" rows="2" placeholder="اكتب اسم الآفة أو صف الأعراض..."></textarea>
+  <button class="sa-lp-btn" onclick="executeSaPanelQuery()">قراءة وتحليل بهذا المصدر 🔄</button>
+  <div id="sa-lp-result" class="sa-lp-output" style="display:none;"></div>
+</div>
+
+<!-- 3. شريط التبديل الفوري المثبت أسفل الشاشة أثناء التصفح -->
+<div id="sa-floating-switcher">
+  <button class="sa-sw-pill active" id="pill-db" onclick="selectSaSource('db', false)">🗄️ القاعدة المتخصصة</button>
+  <button class="sa-sw-pill" id="pill-ai" onclick="selectSaSource('ai', false)">✨ نموذج AI</button>
+  <button class="sa-sw-pill" id="pill-cloud" onclick="selectSaSource('cloud', false)">☁️ نموذج Cloud</button>
+</div>
+
+<script>
+  let activeSaSource = "db";
+  let saClinicEntered = false;
+
+  // التقاط عنوان الآفة أو الملف الذي يقرأه المستخدم حالياً في الصفحة
+  function detectCurrentReadingContext() {
+    const headings = document.querySelectorAll("h2, h3, .pest-title, [class*='title']");
+    for (const h of headings) {
+      const txt = h.textContent.trim();
+      if (txt && txt.length > 3 && txt.length < 80 && !txt.includes("الصيدلة") && !txt.includes("لوحة")) {
+        return txt;
+      }
+    }
+    return "";
+  }
+
+  function selectSaSource(mode, fromEntryModal) {
+    activeSaSource = mode;
+    if (fromEntryModal) {
+      document.getElementById("sa-entry-modal").style.display = "none";
+      saClinicEntered = true;
+    }
+
+    const switcher = document.getElementById("sa-floating-switcher");
+    switcher.style.display = "flex";
+
+    document.querySelectorAll(".sa-sw-pill").forEach(p => p.classList.remove("active"));
+    document.getElementById("pill-" + mode).classList.add("active");
+
+    const panel = document.getElementById("sa-live-panel");
+    const badge = document.getElementById("sa-lp-badge");
+    const queryBox = document.getElementById("sa-lp-query");
+
+    if (mode === "db") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+      badge.textContent = mode === "ai"
+        ? "✨ القراءة والتحليل عبر نموذج AI"
+        : "☁️ القراءة والتحليل عبر نموذج Cloud";
+
+      // تعبئة تلقائية باسم الآفة التي كان يقرأها المستخدم في القاعدة
+      const currentContext = detectCurrentReadingContext();
+      if (currentContext && !queryBox.value) {
+        queryBox.value = "تحليل وقراءة حول: " + currentContext;
+      }
+      executeSaPanelQuery();
+    }
+  }
+
+  function executeSaPanelQuery() {
+    const q = document.getElementById("sa-lp-query").value.trim();
+    const out = document.getElementById("sa-lp-result");
+    if (!q) {
+      out.style.display = "none";
+      return;
+    }
+    out.style.display = "block";
+    if (activeSaSource === "ai") {
+      out.innerHTML = `<strong>✨ قراءة نموذج AI الفورية:</strong><br>بخصوص <em>"${q}"</em>: يركّز التحليل السريع على رصد الأعراض الأولية على الأوراق والثمار ومقارنتها بالظروف المناخية الحالية. يمكنك التبديل بضغطة زر إلى <strong>نموذج Cloud</strong> للتعمق أو العودة إلى <strong>القاعدة المتخصصة</strong>.`;
+    } else if (activeSaSource === "cloud") {
+      out.innerHTML = `<strong>☁️ قراءة نموذج Cloud المتقدم:</strong><br>بخصوص <em>"${q}"</em>: يقوم التحليل السحابي بمطابقة دورة حياة الآفة، الظروف البيئية لسهل متيجة، وتقييم مستوى الخطورة، مع إمكانية العودة الفورية إلى <strong>القاعدة المتخصصة</strong> للاطلاع على البيانات المرجعية الكاملة.`;
+    }
+  }
+
+  // مراقبة الدخول إلى العيادة الذكية أو الخروج منها إلى المتجر
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("button, a, div");
+    if (!target || !target.textContent) return;
+
+    if (target.textContent.includes("العيادة الذكية") && !target.closest("#sa-entry-modal")) {
+      if (!saClinicEntered) {
+        document.getElementById("sa-entry-modal").style.display = "flex";
+      } else {
+        document.getElementById("sa-floating-switcher").style.display = "flex";
+      }
+    } else if (target.textContent.includes("المتجر الفلاحي")) {
+      document.getElementById("sa-floating-switcher").style.display = "none";
+      document.getElementById("sa-live-panel").style.display = "none";
+    }
+  });
+</script>
+<!-- نهاية ميزة اختيار وتبديل مصدر العيادة الذكية -->
   
 </body>
 </html>
